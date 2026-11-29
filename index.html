@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=7">
+<link rel="stylesheet" href="assets/styles.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">முதன்மை உள்ளடக்கத்துக்குச் செல்</a>
@@ -40,19 +40,22 @@
 <main id="main">
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <p class="eyebrow reveal">நூற்பல கல் · நுண்ணறிவு கொள்</p>
+    <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+    <a class="live-pill reveal" href="#next"><span class="pulse"></span><span id="heroNext">அடுத்த கூட்டம் · சனி இரவு 9:30</span><span class="pill-arrow">›</span></a>
     <h1 class="display reveal">வாசகர் வட்டம்</h1>
+    <p class="motto reveal">நூற்பல கல் · நுண்ணறிவு கொள்</p>
     <p class="lede reveal">ஒவ்வொரு சனிக்கிழமை இரவு <strong>9:30</strong> மணிக்கு,<br class="br-wide"> ஒரு சிறுகதையை ஒன்றாக வாசிக்கிறோம், கேட்கிறோம், பேசுகிறோம்.</p>
     <div class="cta-row reveal">
       <a class="btn btn-primary" href="#next">அடுத்த கூட்டம்</a>
-      <a class="btn btn-glass" href="#listen">பதிவுகளைக் கேளுங்கள்</a>
+      <a class="btn btn-glass" href="#listen"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>பதிவுகளைக் கேளுங்கள்</a>
     </div>
     <dl class="stats reveal" id="stats">
-      <div><dt>கூட்டங்கள்</dt><dd data-stat="meetings">42</dd></div>
-      <div><dt>வாசிப்பாளர்கள்</dt><dd data-stat="readers">—</dd></div>
-      <div><dt>எழுத்தாளர்கள்</dt><dd data-stat="authors">—</dd></div>
-      <div><dt>பாட்காஸ்ட் அத்தியாயங்கள்</dt><dd data-stat="episodes">—</dd></div>
+      <div><span class="si" aria-hidden="true">🎙️</span><dd data-stat="meetings">42</dd><dt>கூட்டங்கள்</dt></div>
+      <div><span class="si" aria-hidden="true">🗣️</span><dd data-stat="readers">—</dd><dt>வாசிப்பாளர்கள்</dt></div>
+      <div><span class="si" aria-hidden="true">✍️</span><dd data-stat="authors">—</dd><dt>எழுத்தாளர்கள்</dt></div>
+      <div><span class="si" aria-hidden="true">🎧</span><dd data-stat="episodes">—</dd><dt>அத்தியாயங்கள்</dt></div>
     </dl>
   </section>
 
@@ -171,7 +174,7 @@
   <div class="sheet-body" id="sheetBody"></div>
 </section>
 
-<script src="assets/data.js?v=7"></script>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/data.js?v=9"></script>
+<script src="assets/app.js?v=9"></script>
 </body>
 </html>

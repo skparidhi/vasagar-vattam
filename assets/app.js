@@ -55,6 +55,59 @@
   }
   tick();
 
+  /* ---------- Hero: live pill + poster fan ---------- */
+  (() => {
+    const days = Math.floor((nextAt - Date.now()) / 864e5);
+    const when = new Intl.DateTimeFormat('ta-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(nextAt);
+    const rel = nextAt - Date.now() <= 0 ? 'இப்போது நேரலையில்' : days === 0 ? 'இன்று இரவு 9:30' : days === 1 ? 'நாளை இரவு 9:30' : `${days} நாளில்`;
+    const pill = $('#heroNext');
+    if (pill) pill.innerHTML = `<span class="pill-label">அடுத்த கூட்டம் · </span>${when} · ${rel}`;
+
+    const fan = $('#fan');
+    const ps = EV.filter((e) => e.poster).slice(0, 5);
+    if (!fan || !ps.length) return;
+    // newest in the middle, older ones fanning out to either side
+    const order = [ps[3], ps[1], ps[0], ps[2], ps[4]].filter(Boolean);
+    const spread = [-22, -11, 0, 11, 22], lift = [10, 2, 0, 2, 10];
+    const offset = Math.floor((5 - order.length) / 2);
+    const inner = document.createElement('div'); inner.className = 'fan-inner';
+    order.forEach((e, i) => {
+      const k = i + offset, d = document.createElement('div');
+      d.className = 'card-p';
+      d.style.setProperty('--r', spread[k] + 'deg'); d.style.setProperty('--y', lift[k] + 'px'); d.style.setProperty('--d', (-k * 1.3) + 's');
+      d.style.transitionDelay = (Math.abs(k - 2) * 90 + 150) + 'ms';
+      d.innerHTML = `<img src="${e.poster}" alt="" width="168" height="168" ${k === 2 ? '' : 'loading="lazy"'}>`;
+      inner.appendChild(d);
+    });
+    fan.appendChild(inner);
+    fan.classList.add('pre');
+    requestAnimationFrame(() => requestAnimationFrame(() => fan.classList.remove('pre')));
+    setTimeout(() => fan.querySelectorAll('.card-p').forEach((c) => (c.style.transitionDelay = '0ms')), 1600);
+
+    if (reduceMotion.matches) return;
+    // Tilt toward the pointer (desktop) — follows continuously, eases back on leave
+    const hero = $('#top');
+    hero.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect();
+      const x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+      inner.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`;
+    });
+    hero.addEventListener('pointerleave', () => { inner.style.transform = ''; });
+    // Scroll: the hand opens slightly as you begin to scroll
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const p = Math.min(1, scrollY / 400);
+        fan.style.setProperty('--open', p);
+        fan.style.transform = `translateY(${p * -18}px) scale(${1 + p * 0.04})`;
+        fan.style.opacity = String(1 - p * 0.6);
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+
   /* ---------- Latest card ---------- */
   const latest = EV.find((e) => e.poster) || EV[0];
   if (latest) {
