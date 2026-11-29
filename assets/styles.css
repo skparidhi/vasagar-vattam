@@ -332,4 +332,3 @@ h3 { font-size: 1.2rem; line-height: 1.35; letter-spacing: -.01em; margin: .4em 
 /* Reminder buttons */
 .remind-row { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; }
 .remind-row .btn { flex: 1 1 180px; align-self: auto; }
-.remind-note { margin: 2px 0 0; font-size: .8rem; color: var(--ink-3); }
