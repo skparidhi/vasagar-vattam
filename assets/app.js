@@ -108,22 +108,39 @@
     const rows = EV.filter((e) => (filter === 'all' || e.episode) &&
       (!q || [e.story, e.author, e.reader, e.type, String(e.n)].join(' ').toLowerCase().includes(q)));
     list.innerHTML = '';
-    let year = null;
+    const groups = new Map();
     for (const e of rows) {
       const y = e.date ? e.date.slice(0, 4) : '—';
-      if (y !== year) {
-        year = y;
-        const h = document.createElement('li'); h.className = 'year'; h.textContent = y === '—' ? 'தேதி இல்லாதவை' : y; list.appendChild(h);
+      if (!groups.has(y)) groups.set(y, []);
+      groups.get(y).push(e);
+    }
+    for (const [y, items] of groups) {
+      const g = document.createElement('li');
+      g.className = 'group';
+      g.innerHTML = `<h3 class="year">${y === '—' ? 'தேதி இல்லாதவை' : y}<small>${items.length} கூட்டங்கள்</small></h3><ol class="group-list"></ol>`;
+      const ol = g.querySelector('ol');
+      for (const e of items) {
+        const li = document.createElement('li');
+        li.className = 'row'; li.tabIndex = 0; li.setAttribute('role', 'button');
+        li.setAttribute('aria-label', `கூட்டம் ${e.n}: ${e.story}`);
+        const hue = (e.n * 47) % 360;
+        const odd = e.type && e.type !== 'சிறுகதை வாசிப்பு' ? `<span class="tag">${esc(e.type.replace(' வாசிப்பு', ''))}</span>` : '';
+        li.innerHTML = `
+          <span class="thumb" style="--h:${hue}">${e.poster ? `<img src="${e.poster}" alt="" loading="lazy" width="56" height="56">` : `<span>${e.n}</span>`}</span>
+          <span class="t">
+            <b>${esc(e.story)}${odd}</b>
+            <span class="sub">${esc(e.author || '')}</span>
+            <span class="sub2">#${e.n}${e.reader ? ' · ' + esc(e.reader) : ''}${e.date ? ' · ' + esc(fmtDate(e.date, { day: 'numeric', month: 'short' })) : ''}</span>
+          </span>
+          ${e.episode
+            ? `<a class="play" href="https://open.spotify.com/episode/${e.episode}" target="_blank" rel="noopener" aria-label="Spotify-ல் கேளுங்கள்"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></a>`
+            : `<span class="chev" aria-hidden="true">›</span>`}`;
+        li.querySelector('.play')?.addEventListener('click', (ev) => ev.stopPropagation());
+        li.addEventListener('click', () => openSheet(e, li));
+        li.addEventListener('keydown', (k) => { if (k.target === li && (k.key === 'Enter' || k.key === ' ')) { k.preventDefault(); openSheet(e, li); } });
+        ol.appendChild(li);
       }
-      const li = document.createElement('li');
-      li.className = 'row'; li.tabIndex = 0; li.setAttribute('role', 'button');
-      li.innerHTML = `<span class="num">${e.n}</span>
-        <span class="t"><b>${esc(e.story)}</b><span>${esc(e.author || '')}${e.reader ? ' · ' + esc(e.reader) : ''}</span>
-          ${e.episode ? '<br><span class="badge">▶ Spotify</span>' : ''}</span>
-        <span class="meta">${esc(fmtDate(e.date, { day: 'numeric', month: 'short' }))}<br>${esc(e.type || '')}</span>`;
-      li.addEventListener('click', () => openSheet(e, li));
-      li.addEventListener('keydown', (k) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); openSheet(e, li); } });
-      list.appendChild(li);
+      list.appendChild(g);
     }
     $('#emptyMsg').hidden = rows.length > 0;
   }
