@@ -186,9 +186,9 @@
             <span class="sub2">#${e.n}${e.reader ? ' · ' + esc(e.reader) : ''}${e.date ? ' · ' + esc(fmtDate(e.date, { day: 'numeric', month: 'short' })) : ''}</span>
           </span>
           ${e.episode
-            ? `<a class="play" href="https://open.spotify.com/episode/${e.episode}" target="_blank" rel="noopener" aria-label="Spotify-ல் கேளுங்கள்"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></a>`
+            ? `<button class="play" type="button" aria-label="${esc(e.story)} — இங்கேயே கேளுங்கள்"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>`
             : `<span class="chev" aria-hidden="true">›</span>`}`;
-        li.querySelector('.play')?.addEventListener('click', (ev) => ev.stopPropagation());
+        li.querySelector('.play')?.addEventListener('click', (ev) => { ev.stopPropagation(); openSheet(e, ev.currentTarget, { autoplay: true }); });
         li.addEventListener('click', () => openSheet(e, li));
         li.addEventListener('keydown', (k) => { if (k.target === li && (k.key === 'Enter' || k.key === ' ')) { k.preventDefault(); openSheet(e, li); } });
         ol.appendChild(li);
@@ -239,7 +239,46 @@
     anim = spring({ from: y, to: target, velocity, damping, response: 0.38, onUpdate: apply, onDone: done });
   }
 
-  function openSheet(e, src) {
+
+  /* ---------- Spotify player (iFrame API, so we can start playback from our own button) ---------- */
+  let spotifyAPI = null, spotifyReady = null, controller = null;
+  function loadSpotifyAPI() {
+    if (spotifyReady) return spotifyReady;
+    spotifyReady = new Promise((resolve) => {
+      window.onSpotifyIframeApiReady = (api) => { spotifyAPI = api; resolve(api); };
+      const sc = document.createElement('script');
+      sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true;
+      sc.onerror = () => resolve(null);
+      document.head.appendChild(sc);
+    });
+    return spotifyReady;
+  }
+  function plainIframe(el, id) {
+    el.outerHTML = `<iframe title="Spotify" src="https://open.spotify.com/embed/episode/${id}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+  }
+  function destroyPlayer() {
+    if (controller) { try { controller.pause(); controller.destroy(); } catch (_) {} controller = null; }
+  }
+  async function mountPlayer(e, autoplay) {
+    destroyPlayer();
+    const el = document.getElementById('spotifyPlayer');
+    if (!el) return;
+    const api = await loadSpotifyAPI();
+    const target = document.getElementById('spotifyPlayer');
+    if (!target) return; // sheet closed meanwhile
+    if (!api) { plainIframe(target, e.episode); return; }
+    api.createController(target, { uri: `spotify:episode:${e.episode}`, width: '100%', height: 152, theme: 'dark' }, (c) => {
+      controller = c;
+      if (!autoplay) return;
+      let started = false;
+      c.addListener('playback_update', (ev) => { if (ev?.data && !ev.data.isPaused) { started = true; const h = document.getElementById('playerHint'); if (h) h.hidden = true; } });
+      c.addListener('ready', () => { try { c.play(); } catch (_) {} });
+      // Some phones block playback that doesn't start from a tap inside the player: show a hint.
+      setTimeout(() => { if (!started) { const h = document.getElementById('playerHint'); if (h) h.hidden = false; } }, 3500);
+    });
+  }
+
+  function openSheet(e, src, opts = {}) {
     opener = src || document.activeElement;
     const reader = handle(e.reader);
     body.innerHTML = `
@@ -257,7 +296,8 @@
         ${e.post ? `<a class="btn btn-glass" href="${esc(e.post)}" target="_blank" rel="noopener">X அறிவிப்பு</a>` : ''}
         ${e.space ? `<a class="btn btn-glass" href="${esc(e.space)}" target="_blank" rel="noopener">Space பதிவு</a>` : ''}
       </div>
-      ${e.episode ? `<iframe title="Spotify — ${esc(e.story)}" src="https://open.spotify.com/embed/episode/${e.episode}?utm_source=generator&theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}`;
+      ${e.episode ? `<div class="player"><div id="spotifyPlayer"></div><p class="player-hint" id="playerHint" hidden>▶ இசைக்க, பிளேயரில் உள்ள Play-ஐ அழுத்துங்கள்.</p></div>` : ''}`;
+    if (e.episode) mountPlayer(e, !!opts.autoplay);
     sheet.hidden = false; scrim.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     if (!open) apply(H());
@@ -268,9 +308,10 @@
   function closeSheet(velocity = 0) {
     if (!open) return;
     open = false;
+    destroyPlayer();
     animateTo(H(), velocity, 1, () => {
       if (open) return;
-      sheet.hidden = true; scrim.hidden = true; body.innerHTML = '';
+      sheet.hidden = true; scrim.hidden = true; destroyPlayer(); body.innerHTML = '';
       document.documentElement.style.overflow = '';
       opener && opener.focus && opener.focus({ preventScroll: true });
     });
