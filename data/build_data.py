@@ -46,6 +46,8 @@ for sid, title, length in json.load(open(os.path.join(HERE, 'spotify_episodes.js
 def put(n, **kw):
     ev.setdefault(n, {'n': n}).update({k: v for k, v in kw.items() if v})
 put(42, type='சிறுகதை வாசிப்பு', story='அம்மை', author='நர்சிம்', reader='@catonwallm', date='2026-11-28')
+put(26, type='சிறுகதை வாசிப்பு', story='மிட்டாய் கதைகள்', author='கலீல் ஜிப்ரான் (தமிழில்: என். சொக்கன்)', storyLink='https://drive.google.com/file/d/1dVnA02svRU2FRHLPSBbnh68kyh--Rtps/view?usp=drivesdk')
+put(27, type='சிறுகதை வாசிப்பு', story='புத்தகங்களின் நிழலில் (நூலக மனிதர்கள்)', author='எஸ். ராமகிருஷ்ணன்', storyLink='https://www.sramakrishnan.com/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AE%95-%E0%AE%AE%E0%AE%A9%E0%AE%BF%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D-23-%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%95%E0%AE%99%E0%AF%8D/')
 put(25, story='இரண்டு பெண்கள்', author='கு. அழகிரிசாமி')
 put(29, story='ஆந்தைகள் அலறலை நிறுத்திய இரவு', author='பெருமாள் முருகன்')
 put(30, story='விகாசம்', author='சுந்தர ராமசாமி')

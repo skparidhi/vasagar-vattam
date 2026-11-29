@@ -273,11 +273,33 @@ window.VV_EVENTS = [
   "author": "கு. அழகிரிசாமி"
  },
  {
+  "n": 26,
+  "date": "2026-07-25",
+  "reader": "@Mozhi_Yazh",
+  "post": "https://x.com/vasagar_vattam/status/2081052754663928235",
+  "type": "சிறுகதை வாசிப்பு",
+  "story": "மிட்டாய் கதைகள்",
+  "author": "கலீல் ஜிப்ரான் (தமிழில்: என். சொக்கன்)",
+  "storyLink": "https://drive.google.com/file/d/1dVnA02svRU2FRHLPSBbnh68kyh--Rtps/view?usp=drivesdk"
+ },
+ {
+  "n": 27,
+  "date": "2026-08-08",
+  "reader": "@mullaiverse",
+  "post": "https://x.com/vasagar_vattam/status/2084595443649122577",
+  "type": "சிறுகதை வாசிப்பு",
+  "story": "புத்தகங்களின் நிழலில் (நூலக மனிதர்கள்)",
+  "author": "எஸ். ராமகிருஷ்ணன்",
+  "storyLink": "https://www.sramakrishnan.com/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AE%95-%E0%AE%AE%E0%AE%A9%E0%AE%BF%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D-23-%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%95%E0%AE%99%E0%AF%8D/"
+ },
+ {
   "n": 28,
+  "date": "2026-08-16",
+  "reader": "@VasudevanNV2406",
+  "post": "https://x.com/vasagar_vattam/status/2088852703728243043",
   "type": "சிறுகதை வாசிப்பு",
   "story": "நான் என்ன செய்யட்டும், சொல்லுங்கோ",
   "author": "ஜெயகாந்தன்",
-  "reader": "@VasudevanNV2406",
   "episode": "4RGPWkpzzsjPRtMgycq9Qo",
   "length": "40:30"
  },
@@ -316,6 +338,9 @@ window.VV_EVENTS = [
  },
  {
   "n": 32,
+  "date": "2026-09-12",
+  "reader": "@gekmensen",
+  "post": "https://x.com/vasagar_vattam/status/2098411534271856781",
   "type": "சிறுகதை வாசிப்பு",
   "story": "சித்தி",
   "author": "மா.அரங்கநாதன்",
@@ -324,19 +349,23 @@ window.VV_EVENTS = [
  },
  {
   "n": 33,
+  "date": "2026-09-19",
+  "reader": "@VasudevanNV2406",
+  "post": "https://x.com/vasagar_vattam/status/2101166451436699743",
   "type": "சிறுகதை வாசிப்பு",
   "story": "குருபீடம்",
   "author": "ஜெயகாந்தன்",
-  "reader": "@VasudevanNV2406",
   "episode": "0Ng54UyrsMPQDB5oVYbAHY",
   "length": "51:11"
  },
  {
   "n": 34,
+  "date": "2026-09-26",
+  "reader": "@catonwallm",
+  "post": "https://x.com/vasagar_vattam/status/2101604273150959660",
   "type": "சிறுகதை வாசிப்பு",
   "story": "குருபீடம்",
   "author": "ஜா.தீபா",
-  "reader": "@catonwallm",
   "episode": "5UfZavbCX6fEjuqiomYE12",
   "length": "56:56"
  },
