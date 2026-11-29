@@ -121,7 +121,7 @@ h3 { font-size: 1.2rem; line-height: 1.35; letter-spacing: -.01em; margin: .4em 
 .section-head { margin-bottom: 32px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
 
-.next-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
+.next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media (max-width: 860px) { .next-grid { grid-template-columns: 1fr; } }
 .card-next { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .next-date { margin: 4px 0 0; font: 700 clamp(1.7rem, 4vw, 2.6rem)/1.2 var(--ta-serif); letter-spacing: -.02em; }
@@ -132,17 +132,40 @@ h3 { font-size: 1.2rem; line-height: 1.35; letter-spacing: -.01em; margin: .4em 
 .countdown small { color: var(--ink-3); font-size: .75rem; }
 .card-next .muted { font-size: .95rem; margin: 6px 0 10px; }
 
-.card-latest { position: relative; padding: 0; overflow: hidden; cursor: pointer; min-height: 360px; display: flex; align-items: flex-end; transition: transform .12s ease-out; }
-.card-latest:active { transform: scale(.985); }
-.card-latest img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.card-latest .latest-info {
-  position: relative; width: 100%; padding: 22px 24px; margin: 12px; border-radius: 18px;
-  background: rgba(14, 12, 10, .55); color: #f5f1e8; border-top: 1px solid rgba(255,255,255,.18);
-  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+/* Latest meeting — "now playing" card: uncropped artwork, tinted by its own colours */
+.card-latest {
+  position: relative; isolation: isolate; overflow: hidden; padding: 22px;
+  display: flex; flex-direction: column; gap: 20px; color: #f5f1e8;
+  background: #14110e;
 }
-.latest-info .kicker { color: rgba(245,241,232,.7); }
-.latest-info h3 { font-family: var(--ta-serif); font-size: 1.6rem; margin: .1em 0 .1em; }
-.latest-info p { margin: 0; color: rgba(245,241,232,.8); font-size: .95rem; }
+.latest-bg {
+  position: absolute; inset: -30%; z-index: -1;
+  background: var(--art) center/cover no-repeat;
+  filter: blur(60px) saturate(1.5) brightness(.55); transform: scale(1.1);
+}
+.latest-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,.15), rgba(10,8,6,.65)); }
+.latest-art {
+  width: 100%; aspect-ratio: 1; border-radius: 18px; overflow: hidden; cursor: zoom-in;
+  box-shadow: 0 24px 50px -18px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08);
+  transition: transform .45s var(--ease);
+}
+.latest-art img { width: 100%; height: 100%; object-fit: cover; }
+.latest-art:hover { transform: scale(1.015); }
+.latest-art:active { transform: scale(.98); transition-duration: .12s; }
+.latest-info { display: flex; flex-direction: column; gap: 6px; }
+.latest-info .kicker { display: flex; align-items: center; gap: 8px; color: rgba(245,241,232,.72); }
+.latest-info .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+.latest-info h3 { font-family: var(--ta-serif); font-size: clamp(1.8rem, 5vw, 2.3rem); line-height: 1.2; letter-spacing: -.02em; margin: 2px 0 0; }
+.latest-author { margin: 0; font-size: 1.05rem; color: rgba(245,241,232,.85); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; padding: 0; }
+.chips li { padding: 4px 11px; border-radius: 999px; font-size: .82rem; color: rgba(245,241,232,.9); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.12); }
+.latest-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.latest-actions .btn { flex: 1 1 140px; }
+.card-latest .btn-glass { color: #f5f1e8; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.16); }
+/* Wide but short column: artwork beside text */
+@media (min-width: 861px) { .card-latest { flex-direction: row; align-items: center; padding: 20px; } .latest-art { width: 56%; flex: none; } .latest-actions .btn { flex-basis: 100%; } }
+.card-next .btn { align-self: stretch; text-align: center; line-height: 1.3; padding-block: 10px; }
+@media (min-width: 560px) { .card-next .btn { align-self: flex-start; } }
 
 /* ---------- Poster rail: native momentum scroll + snap ---------- */
 .rail-wrap { position: relative; }

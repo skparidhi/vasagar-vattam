@@ -58,16 +58,30 @@
   /* ---------- Latest card ---------- */
   const latest = EV.find((e) => e.poster) || EV[0];
   if (latest) {
-    $('#latest').innerHTML = `
-      ${latest.poster ? `<img src="${latest.poster}" alt="" loading="lazy">` : ''}
+    const card = $('#latest');
+    if (latest.poster) card.style.setProperty('--art', `url("${new URL(latest.poster, location.href).href}")`);
+    card.innerHTML = `
+      <div class="latest-bg" aria-hidden="true"></div>
+      ${latest.poster ? `<div class="latest-art"><img src="${latest.poster}" alt="${esc(latest.story)} — சுவரொட்டி" loading="lazy" width="720" height="720"></div>` : ''}
       <div class="latest-info">
-        <p class="kicker">சென்ற கூட்டம் · ${latest.n}</p>
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>சென்ற கூட்டம் · ${latest.n}</p>
         <h3>${esc(latest.story)}</h3>
-        <p>${esc(latest.author)}${latest.reader ? ` · வாசிப்பு ${esc(latest.reader)}` : ''}</p>
-        <p>${esc(fmtDate(latest.date))}</p>
+        <p class="latest-author">${esc(latest.author || '')}</p>
+        <ul class="chips">
+          ${latest.reader ? `<li>வாசிப்பு ${esc(latest.reader)}</li>` : ''}
+          ${latest.date ? `<li>${esc(fmtDate(latest.date, { day: 'numeric', month: 'short', year: 'numeric' }))}</li>` : ''}
+          ${latest.length ? `<li>${esc(latest.length)}</li>` : ''}
+        </ul>
+        <div class="latest-actions">
+          ${latest.episode
+            ? `<a class="btn btn-primary" href="https://open.spotify.com/episode/${latest.episode}" target="_blank" rel="noopener">▶ கேளுங்கள்</a>`
+            : (latest.post ? `<a class="btn btn-primary" href="${esc(latest.post)}" target="_blank" rel="noopener">X பதிவு</a>` : '')}
+          <button class="btn btn-glass" type="button" data-open>விவரங்கள்</button>
+        </div>
       </div>`;
-    $('#latest').addEventListener('click', (e) => openSheet(latest, e.currentTarget));
-    $('#latest').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(latest, e.currentTarget); } });
+    card.removeAttribute('role'); card.removeAttribute('tabindex'); card.removeAttribute('aria-label');
+    card.querySelector('[data-open]').addEventListener('click', (e) => openSheet(latest, e.currentTarget));
+    card.querySelector('.latest-art')?.addEventListener('click', (e) => openSheet(latest, e.currentTarget));
   }
 
   /* ---------- Poster rail ---------- */
