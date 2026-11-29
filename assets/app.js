@@ -1,0 +1,257 @@
+(() => {
+  'use strict';
+  const EV = (window.VV_EVENTS || []).slice().sort((a, b) => b.n - a.n);
+  const $ = (s, r = document) => r.querySelector(s);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtDate = (iso, opts = { day: 'numeric', month: 'long', year: 'numeric' }) =>
+    iso ? new Intl.DateTimeFormat('ta-IN', { ...opts, timeZone: 'Asia/Kolkata' }).format(new Date(iso + 'T21:30:00+05:30')) : '';
+  const handle = (h) => (h || '').replace(/^@/, '');
+
+  /* ---------- Stats ---------- */
+  const latestN = EV.length ? EV[0].n : 0;
+  const stats = {
+    meetings: latestN,
+    readers: new Set(EV.map((e) => (e.reader || '').toLowerCase()).filter(Boolean)).size,
+    authors: new Set(EV.map((e) => e.author).filter(Boolean)).size,
+    episodes: EV.filter((e) => e.episode).length,
+  };
+  document.querySelectorAll('[data-stat]').forEach((el) => {
+    const target = stats[el.dataset.stat] || 0;
+    if (reduceMotion.matches) { el.textContent = target; return; }
+    // Critically-damped count-up: fast start, settles without overshoot
+    let v = 0, vel = 0, last = performance.now();
+    const k = 60, c = 2 * Math.sqrt(k);
+    const step = (now) => {
+      const dt = Math.min(0.032, (now - last) / 1000); last = now;
+      vel += (k * (target - v) - c * vel) * dt; v += vel * dt;
+      el.textContent = Math.round(v);
+      if (Math.abs(target - v) > 0.4 || Math.abs(vel) > 0.4) requestAnimationFrame(step); else el.textContent = target;
+    };
+    el.textContent = 0;
+    setTimeout(() => requestAnimationFrame((t) => { last = t; step(t); }), 500);
+  });
+
+  /* ---------- Next meeting (Saturday 21:30 IST) ---------- */
+  const IST = 5.5 * 3600e3;
+  function nextMeeting(now = Date.now()) {
+    const ist = new Date(now + IST); // wall-clock in IST, read via UTC getters
+    const d = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate(), 21, 30) - IST);
+    let add = (6 - ist.getUTCDay() + 7) % 7;
+    let t = d.getTime() + add * 864e5;
+    if (t + 2 * 3600e3 < now) t += 7 * 864e5; // past this week's session (allow 2h live window)
+    return t;
+  }
+  const nextAt = nextMeeting();
+  $('#nextDate').textContent = new Intl.DateTimeFormat('ta-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }).format(nextAt);
+  const cd = { d: $('[data-cd="d"]'), h: $('[data-cd="h"]'), m: $('[data-cd="m"]'), s: $('[data-cd="s"]') };
+  function tick() {
+    const ms = nextAt - Date.now();
+    if (ms <= 0) { $('#countdown').innerHTML = '<p class="next-date" style="grid-column:1/-1;color:var(--accent)">இப்போது நேரலையில்!</p>'; return; }
+    const s = Math.floor(ms / 1000);
+    cd.d.textContent = Math.floor(s / 86400); cd.h.textContent = Math.floor(s / 3600) % 24;
+    cd.m.textContent = String(Math.floor(s / 60) % 60).padStart(2, '0'); cd.s.textContent = String(s % 60).padStart(2, '0');
+    setTimeout(tick, 1000 - (Date.now() % 1000));
+  }
+  tick();
+
+  /* ---------- Latest card ---------- */
+  const latest = EV.find((e) => e.poster) || EV[0];
+  if (latest) {
+    $('#latest').innerHTML = `
+      ${latest.poster ? `<img src="${latest.poster}" alt="" loading="lazy">` : ''}
+      <div class="latest-info">
+        <p class="kicker">சென்ற கூட்டம் · ${latest.n}</p>
+        <h3>${esc(latest.story)}</h3>
+        <p>${esc(latest.author)}${latest.reader ? ` · வாசிப்பு ${esc(latest.reader)}` : ''}</p>
+        <p>${esc(fmtDate(latest.date))}</p>
+      </div>`;
+    $('#latest').addEventListener('click', (e) => openSheet(latest, e.currentTarget));
+    $('#latest').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(latest, e.currentTarget); } });
+  }
+
+  /* ---------- Poster rail ---------- */
+  const rail = $('#rail');
+  EV.filter((e) => e.poster).forEach((e) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button class="poster" type="button">
+        <div class="art"><img src="${e.poster}" alt="${esc(e.story)} — சுவரொட்டி" loading="lazy" width="300" height="300"></div>
+        <div class="cap"><b>${esc(e.story)}</b><span>கூட்டம் ${e.n} · ${esc(e.author || '')}</span></div>
+      </button>`;
+    li.firstElementChild.addEventListener('click', (ev) => openSheet(e, ev.currentTarget));
+    rail.appendChild(li);
+  });
+  document.querySelectorAll('[data-rail]').forEach((b) => b.addEventListener('click', () => {
+    const w = rail.querySelector('li')?.getBoundingClientRect().width || 280;
+    rail.scrollBy({ left: Number(b.dataset.rail) * (w + 18) * 2, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  }));
+
+  /* ---------- Archive ---------- */
+  const list = $('#archiveList');
+  let filter = 'all', query = '';
+  function renderArchive() {
+    const q = query.trim().toLowerCase();
+    const rows = EV.filter((e) => (filter === 'all' || e.episode) &&
+      (!q || [e.story, e.author, e.reader, e.type, String(e.n)].join(' ').toLowerCase().includes(q)));
+    list.innerHTML = '';
+    let year = null;
+    for (const e of rows) {
+      const y = e.date ? e.date.slice(0, 4) : '—';
+      if (y !== year) {
+        year = y;
+        const h = document.createElement('li'); h.className = 'year'; h.textContent = y === '—' ? 'தேதி இல்லாதவை' : y; list.appendChild(h);
+      }
+      const li = document.createElement('li');
+      li.className = 'row'; li.tabIndex = 0; li.setAttribute('role', 'button');
+      li.innerHTML = `<span class="num">${e.n}</span>
+        <span class="t"><b>${esc(e.story)}</b><span>${esc(e.author || '')}${e.reader ? ' · ' + esc(e.reader) : ''}</span>
+          ${e.episode ? '<br><span class="badge">▶ Spotify</span>' : ''}</span>
+        <span class="meta">${esc(fmtDate(e.date, { day: 'numeric', month: 'short' }))}<br>${esc(e.type || '')}</span>`;
+      li.addEventListener('click', () => openSheet(e, li));
+      li.addEventListener('keydown', (k) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); openSheet(e, li); } });
+      list.appendChild(li);
+    }
+    $('#emptyMsg').hidden = rows.length > 0;
+  }
+  $('#q').addEventListener('input', (e) => { query = e.target.value; renderArchive(); });
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b));
+    filter = b.dataset.f; renderArchive();
+  }));
+  renderArchive();
+
+  /* ---------- Spring (damping ratio + response, Apple-style) ---------- */
+  function spring({ from, to, velocity = 0, damping = 1, response = 0.4, onUpdate, onDone }) {
+    const k = Math.pow((2 * Math.PI) / response, 2);
+    const c = 4 * Math.PI * damping / response;
+    let x = from, v = velocity, last = performance.now(), raf;
+    const frame = (now) => {
+      const dt = Math.min(0.064, (now - last) / 1000); last = now;
+      const steps = Math.ceil(dt / 0.004);
+      for (let i = 0; i < steps; i++) { const h = dt / steps; v += (-k * (x - to) - c * v) * h; x += v * h; }
+      onUpdate(x);
+      if (Math.abs(x - to) < 0.3 && Math.abs(v) < 5) { onUpdate(to); onDone && onDone(); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return { stop: () => cancelAnimationFrame(raf), get value() { return x; }, get velocity() { return v; } };
+  }
+  const project = (v, rate = 0.998) => (v / 1000) * rate / (1 - rate);
+
+  /* ---------- Sheet ---------- */
+  const sheet = $('#sheet'), scrim = $('#scrim'), body = $('#sheetBody');
+  let y = 0, anim = null, opener = null, open = false;
+  const H = () => sheet.getBoundingClientRect().height + 40;
+  const apply = (val) => {
+    y = val;
+    sheet.style.transform = `translate(-50%, ${Math.max(val, -20)}px)`;
+    scrim.style.opacity = String(Math.max(0, Math.min(1, 1 - val / H())));
+  };
+  function animateTo(target, velocity = 0, damping = 1, done) {
+    anim && anim.stop();
+    if (reduceMotion.matches) {
+      sheet.style.transition = 'opacity .2s'; apply(target); done && done(); return;
+    }
+    anim = spring({ from: y, to: target, velocity, damping, response: 0.38, onUpdate: apply, onDone: done });
+  }
+
+  function openSheet(e, src) {
+    opener = src || document.activeElement;
+    const reader = handle(e.reader);
+    body.innerHTML = `
+      ${e.poster ? `<div class="sheet-art"><img src="${e.poster}" alt=""></div>` : ''}
+      <p class="kicker">கூட்டம் ${e.n} · ${esc(e.type || 'வாசிப்பு')}</p>
+      <h3 id="sheetTitle">${esc(e.story)}</h3>
+      <dl>
+        ${e.author ? `<dt>எழுத்தாளர்</dt><dd>${esc(e.author)}</dd>` : ''}
+        ${reader ? `<dt>வாசிப்பவர்</dt><dd><a href="https://x.com/${encodeURIComponent(reader)}" target="_blank" rel="noopener">@${esc(reader)}</a></dd>` : ''}
+        ${e.date ? `<dt>நாள்</dt><dd>${esc(fmtDate(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</dd>` : ''}
+        ${e.length ? `<dt>நீளம்</dt><dd>${esc(e.length)}</dd>` : ''}
+      </dl>
+      <div class="links">
+        ${e.storyLink ? `<a class="btn btn-glass" href="${esc(e.storyLink)}" target="_blank" rel="noopener">கதையை வாசிக்க</a>` : ''}
+        ${e.post ? `<a class="btn btn-glass" href="${esc(e.post)}" target="_blank" rel="noopener">X அறிவிப்பு</a>` : ''}
+        ${e.space ? `<a class="btn btn-glass" href="${esc(e.space)}" target="_blank" rel="noopener">Space பதிவு</a>` : ''}
+      </div>
+      ${e.episode ? `<iframe title="Spotify — ${esc(e.story)}" src="https://open.spotify.com/embed/episode/${e.episode}?utm_source=generator&theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}`;
+    sheet.hidden = false; scrim.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    if (!open) apply(H());
+    open = true;
+    requestAnimationFrame(() => animateTo(0));
+    setTimeout(() => $('#sheetClose').focus({ preventScroll: true }), 50);
+  }
+  function closeSheet(velocity = 0) {
+    if (!open) return;
+    open = false;
+    animateTo(H(), velocity, 1, () => {
+      if (open) return;
+      sheet.hidden = true; scrim.hidden = true; body.innerHTML = '';
+      document.documentElement.style.overflow = '';
+      opener && opener.focus && opener.focus({ preventScroll: true });
+    });
+  }
+  $('#sheetClose').addEventListener('click', () => closeSheet());
+  scrim.addEventListener('click', () => closeSheet());
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) closeSheet(); });
+
+  // Drag to dismiss: 1:1 tracking, grab offset, rubber-band above, velocity handoff + projection
+  let drag = null;
+  const rubber = (o, d, c = 0.55) => (o * d * c) / (d + c * Math.abs(o));
+  sheet.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a, button, iframe, input')) return;
+    const inBody = e.target.closest('.sheet-body');
+    if (inBody && inBody.scrollTop > 0) return;
+    anim && anim.stop();
+    drag = { id: e.pointerId, startY: e.clientY, base: y, hist: [{ t: e.timeStamp, y: e.clientY }], live: false };
+  });
+  sheet.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = e.clientY - drag.startY;
+    if (!drag.live) { if (Math.abs(dy) < 8) return; drag.live = true; sheet.setPointerCapture(e.pointerId); }
+    let next = drag.base + dy;
+    if (next < 0) next = rubber(next, H());
+    apply(next);
+    drag.hist.push({ t: e.timeStamp, y: e.clientY });
+    if (drag.hist.length > 6) drag.hist.shift();
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.live) return;
+    const a = d.hist[0], b = d.hist[d.hist.length - 1];
+    const vel = b.t > a.t ? ((b.y - a.y) / (b.t - a.t)) * 1000 : 0; // px/s
+    const projected = y + project(vel);
+    if (projected > H() * 0.45) closeSheet(vel); else animateTo(0, vel, vel < -50 ? 0.8 : 1);
+  };
+  sheet.addEventListener('pointerup', endDrag);
+  sheet.addEventListener('pointercancel', endDrag);
+
+  // Simple focus trap
+  sheet.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = [...sheet.querySelectorAll('a, button, iframe')].filter((el) => !el.hidden);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+
+  /* ---------- Nav: hide on scroll down, show on up; active section ---------- */
+  const nav = $('#nav');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const cy = scrollY;
+    nav.classList.toggle('hide', cy > 400 && cy > lastY + 4);
+    if (cy < lastY - 4) nav.classList.remove('hide');
+    lastY = cy;
+  }, { passive: true });
+  const links = [...document.querySelectorAll('.nav nav a')];
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (en.isIntersecting) links.forEach((l) => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['next', 'listen', 'archive', 'join'].forEach((id) => { const s = document.getElementById(id); s && io.observe(s); });
+
+  /* ---------- Reveal ---------- */
+  const rv = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = `${i * 70}ms`; rv.observe(el); });
+})();

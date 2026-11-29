@@ -1,0 +1,8 @@
+*.mp3
+*.m4a
+cookies*.txt
+Cookies/
+__pycache__/
+data/show_embed.html
+data/rss.xml
+data/spotify_show.json
