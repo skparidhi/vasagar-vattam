@@ -295,7 +295,6 @@
       <div class="links">
         ${e.storyLink ? `<a class="btn btn-glass" href="${esc(e.storyLink)}" target="_blank" rel="noopener">கதையை வாசிக்க</a>` : ''}
         ${e.post ? `<a class="btn btn-glass" href="${esc(e.post)}" target="_blank" rel="noopener">X அறிவிப்பு</a>` : ''}
-        ${e.space ? `<a class="btn btn-glass" href="${esc(e.space)}" target="_blank" rel="noopener">Space பதிவு</a>` : ''}
       </div>
       ${e.episode ? `<div class="player"><div id="spotifyPlayer"></div><p class="player-hint" id="playerHint" hidden>▶ இசைக்க, பிளேயரில் உள்ள Play-ஐ அழுத்துங்கள்.</p></div>` : ''}`;
     if (e.episode) mountPlayer(e, !!opts.autoplay);

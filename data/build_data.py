@@ -65,7 +65,7 @@ for n in range(35, 43):
 
 out = []
 for n in sorted(ev):
-    e = ev[n]; e.pop('raw', None)
+    e = ev[n]; e.pop('raw', None); e.pop('space', None)
     if e.get('reader'): e['reader'] = e['reader'].strip()
     if not e.get('story'): continue
     out.append(e)

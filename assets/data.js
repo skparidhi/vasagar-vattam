@@ -6,7 +6,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "சப்புமல் குமாரயாவின் புதையல்",
   "author": "ஜே.கே",
-  "space": "https://x.com/i/spaces/1gqxvNMWRPexB",
   "storyLink": "https://t.co/Kg5cy3BTSr",
   "post": "https://x.com/vasagar_vattam/status/1836819733754089678",
   "episode": "7K8c5gU1Y5idHDmxZ7E5VQ",
@@ -19,7 +18,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "கோம்பைச் சுவர்",
   "author": "பெருமாள் முருகன்",
-  "space": "https://x.com/i/spaces/1mnxeAkVdvrxX",
   "storyLink": "https://t.co/QvBaplTH25",
   "post": "https://x.com/vasagar_vattam/status/1839747749564006780"
  },
@@ -30,7 +28,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "No matter what",
   "author": "Debi Gliori",
-  "space": "https://x.com/i/spaces/1LyxBgDALmPKN",
   "storyLink": "https://t.co/Gsjk3aYRQu",
   "post": "https://x.com/vasagar_vattam/status/1842569930824380502",
   "episode": "1f1Boq6uKuiqZa2XzFwJCU",
@@ -43,7 +40,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "ஆண் மழை",
   "author": "எஸ். ராமகிருஷ்ணன்",
-  "space": "https://x.com/i/spaces/1yNxagAWpznGj",
   "post": "https://x.com/vasagar_vattam/status/1845112328968077403"
  },
  {
@@ -53,7 +49,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "இறுதிக் கடிதம்",
   "author": "இந்திரா பார்த்தசாரதி",
-  "space": "https://x.com/i/spaces/1kvJpbdanMbKE",
   "storyLink": "https://t.co/CjP8DbuC5B",
   "post": "https://x.com/vasagar_vattam/status/1846926019166339192",
   "episode": "5GgA5UbWt7HG3qjhYLEt1C",
@@ -66,7 +61,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "காணாமல் போனவர்கள்",
   "author": "இமையம்",
-  "space": "https://x.com/i/spaces/1vOxwrvLOdoJB",
   "storyLink": "https://t.co/lhhV7FrbS1",
   "post": "https://x.com/vasagar_vattam/status/1850166515242308061"
  },
@@ -77,7 +71,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "தாஜ்மஹாலில் பௌர்ணமி இரவு",
   "author": "ஆதவன்",
-  "space": "https://x.com/i/spaces/1MYGNMXDQMQKw",
   "post": "https://x.com/vasagar_vattam/status/1852702244048896063"
  },
  {
@@ -87,7 +80,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "வீட்டின் மூலையில் ஒரு சமையலறை",
   "author": "அம்பை",
-  "space": "https://x.com/i/spaces/1OyJAZdAZroxb",
   "storyLink": "https://t.co/bJlyQSAU5i",
   "post": "https://x.com/vasagar_vattam/status/1855277591575371965"
  },
@@ -98,7 +90,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "எடுப்பார் கைப்பிள்ளை",
   "author": "லேவ் தல்ஸ்தோய்",
-  "space": "https://x.com/i/spaces/1nAKEpRRbmZxL",
   "storyLink": "https://t.co/caJNnxxcfC",
   "post": "https://x.com/vasagar_vattam/status/1857776732176019795"
  },
@@ -109,7 +100,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "புலித்தோல் போர்த்திய மாடுகள்",
   "author": "சு. சமுத்திரம்",
-  "space": "https://x.com/i/spaces/1nAJEpQdReoGL",
   "storyLink": "https://t.co/MydyiWA4M8",
   "post": "https://x.com/vasagar_vattam/status/1860308066786304202",
   "episode": "1EldOBWARU13ij1MwnrpKL",
@@ -122,7 +112,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "இறைவன் வைத்த சோதனை",
   "author": "ஞானமூர்த்தி",
-  "space": "https://x.com/i/spaces/1yoKMyaQgNNKQ",
   "storyLink": "https://t.co/9Eaaxt75Uc",
   "post": "https://x.com/vasagar_vattam/status/1867734119578579091"
  },
@@ -133,7 +122,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "செவ்வாழை",
   "author": "அறிஞர் அண்ணா",
-  "space": "https://x.com/i/spaces/1vOGwXWXydNJB",
   "post": "https://x.com/vasagar_vattam/status/1903468695453892635",
   "episode": "7hjVX16Xax4OcfWoALHm1o",
   "length": "21:21"
@@ -145,7 +133,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "அவளது வீடு",
   "author": "எஸ்.ராமகிருஷ்ணன்",
-  "space": "https://x.com/i/spaces/1MnxnwOLWajKO",
   "post": "https://x.com/vasagar_vattam/status/1904551928799121414",
   "episode": "0WAfoGufWCe4ZB3gtnfLdL",
   "length": "46:26"
@@ -157,7 +144,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "ஆற்றங்கரை பிள்ளையார்",
   "author": "புதுமைப்பித்தன்",
-  "space": "https://x.com/i/spaces/1ypJdZMeNdpKW",
   "storyLink": "https://t.co/6orYkCAGjq",
   "post": "https://x.com/vasagar_vattam/status/1908227493624242444",
   "episode": "6CHjEQj1HA5OytmmGbR4iW",
@@ -170,7 +156,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "எலி",
   "author": "அசோகமித்திரன்",
-  "space": "https://x.com/i/spaces/1BRJjmjlWweGw",
   "storyLink": "https://t.co/4CpdFpAt4K",
   "post": "https://x.com/vasagar_vattam/status/1910338162112541141",
   "episode": "0lONEuVe6SNpqRncpaBzK1",
@@ -183,7 +168,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "அயோத்யா மண்டபம்",
   "author": "சுஜாதா",
-  "space": "https://x.com/i/spaces/1LyxBWbOznYKN",
   "storyLink": "https://t.co/ZjTBDoi2ar",
   "post": "https://x.com/vasagar_vattam/status/1912603272059277538"
  },
@@ -194,7 +178,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "கருப்பு ரயில்",
   "author": "கோணங்கி",
-  "space": "https://x.com/i/spaces/1MnxnwXogLOKO",
   "storyLink": "https://t.co/FrPos102lL",
   "post": "https://x.com/vasagar_vattam/status/1916167659617394731"
  },
@@ -205,7 +188,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "சிவப்பு மாருதி",
   "author": "சுஜாதா",
-  "space": "https://x.com/i/spaces/1nAKEgMDWRvJL",
   "storyLink": "https://t.co/LCSIkdF6G6",
   "post": "https://x.com/vasagar_vattam/status/1918602317953200442",
   "episode": "4VdU14MAfGCOlnnwNz5HeK",
@@ -218,7 +200,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "ஒரு அறையில் இரண்டு நாற்காலிகள்",
   "author": "ஆதவன்",
-  "space": "https://x.com/i/spaces/1mrxmPeQLRQJy",
   "storyLink": "https://t.co/OYj3xvY2Wv",
   "post": "https://x.com/vasagar_vattam/status/1921227832379805856"
  },
@@ -229,7 +210,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "காட்டில் ஒரு மான்",
   "author": "அம்பை",
-  "space": "https://x.com/i/spaces/1RDxlzmMDQNGL",
   "storyLink": "https://t.co/0eYz7ktuYO",
   "post": "https://x.com/vasagar_vattam/status/1924131379069038766"
  },
@@ -240,7 +220,6 @@ window.VV_EVENTS = [
   "type": "கவிதை வாசிப்பு",
   "story": "பட்டாம்பூச்சி விற்பவன்",
   "author": "கவிஞர் நா. முத்துக்குமார்",
-  "space": "https://x.com/i/spaces/1mnGegRzBvRxX",
   "post": "https://x.com/vasagar_vattam/status/1946571335242788899"
  },
  {
@@ -250,7 +229,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "விட்டகுறை தொட்டகுறை",
   "author": "கு. அழகிரிசாமி",
-  "space": "https://x.com/i/spaces/1XxyggaVvlgGM",
   "storyLink": "https://azhiyasudargal.wordpress.com/2010/03/16/%e0%ae%b5%e0%ae%bf%e0%ae%9f%e0%af%8d%e0%ae%9f%e0%ae%95%e0%af%81%e0%ae%b1%e0%af%88-%e0%ae%a4%e0%af%8a%e0%ae%9f%e0%af%8d%e0%ae%9f%e0%ae%95%e0%af%81%e0%ae%b1%e0%af%88-%e0%ae%95%e0%af%81-%e0%ae%85/"
  },
  {
@@ -260,7 +238,6 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "இருபத்தாறு ஆண்களும் ஒரு பெண்ணும்",
   "author": "மாக்ஸிம் கார்க்கி",
-  "space": "https://x.com/i/spaces/1OxwbbaYZgRJB",
   "storyLink": "https://kanali.in/irupatharu-aankalum-oru-penum/",
   "post": "https://x.com/vasagar_vattam/status/2074408409009721433"
  },
