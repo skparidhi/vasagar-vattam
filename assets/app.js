@@ -2,6 +2,7 @@
   'use strict';
   const EV = (window.VV_EVENTS || []).slice().sort((a, b) => b.n - a.n);
   const $ = (s, r = document) => r.querySelector(s);
+  const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtDate = (iso, opts = { day: 'numeric', month: 'long', year: 'numeric' }) =>
@@ -254,7 +255,7 @@
     return spotifyReady;
   }
   function plainIframe(el, id) {
-    el.outerHTML = `<iframe title="Spotify" src="https://open.spotify.com/embed/episode/${id}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    el.outerHTML = `<iframe title="Spotify" src="https://open.spotify.com/embed/episode/${id}?utm_source=generator${isDark() ? '&theme=0' : ''}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
   }
   function destroyPlayer() {
     if (controller) { try { controller.pause(); controller.destroy(); } catch (_) {} controller = null; }
@@ -267,7 +268,7 @@
     const target = document.getElementById('spotifyPlayer');
     if (!target) return; // sheet closed meanwhile
     if (!api) { plainIframe(target, e.episode); return; }
-    api.createController(target, { uri: `spotify:episode:${e.episode}`, width: '100%', height: 152, theme: 'dark' }, (c) => {
+    api.createController(target, { uri: `spotify:episode:${e.episode}`, width: '100%', height: 152, ...(isDark() ? { theme: 'dark' } : {}) }, (c) => {
       controller = c;
       if (!autoplay) return;
       let started = false;
@@ -362,19 +363,51 @@
   });
 
   /* ---------- Nav: hide on scroll down, show on up; active section ---------- */
-  const nav = $('#nav');
+  const nav = $('#nav'), menu = $('#menu'), menuBtn = $('#menuBtn');
   let lastY = scrollY;
   addEventListener('scroll', () => {
     const cy = scrollY;
-    nav.classList.toggle('hide', cy > 400 && cy > lastY + 4);
-    if (cy < lastY - 4) nav.classList.remove('hide');
+    if (!nav.classList.contains('open')) {
+      nav.classList.toggle('hide', cy > 400 && cy > lastY + 4);
+      if (cy < lastY - 4) nav.classList.remove('hide');
+    }
     lastY = cy;
   }, { passive: true });
-  const links = [...document.querySelectorAll('.nav nav a')];
+  const links = [...document.querySelectorAll('.nav-links a, .menu a:not(.btn)')];
   const io = new IntersectionObserver((ents) => ents.forEach((en) => {
     if (en.isIntersecting) links.forEach((l) => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['next', 'listen', 'archive', 'join'].forEach((id) => { const s = document.getElementById(id); s && io.observe(s); });
+  ['next', 'posters', 'listen', 'archive', 'join'].forEach((id) => { const s = document.getElementById(id); s && io.observe(s); });
+
+  /* ---------- Mobile menu ---------- */
+  function setMenu(openIt) {
+    nav.classList.toggle('open', openIt);
+    menu.hidden = !openIt;
+    menuBtn.setAttribute('aria-expanded', String(openIt));
+    menuBtn.setAttribute('aria-label', openIt ? 'பட்டியை மூடு' : 'பட்டி');
+    if (openIt) { nav.classList.remove('hide'); menu.querySelector('a')?.focus({ preventScroll: true }); }
+  }
+  menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !e.target.closest('#menu, #menuBtn')) setMenu(false); });
+  matchMedia('(min-width: 64em)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
+
+  /* ---------- Theme toggle (light default, remembered) ---------- */
+  const themeBtn = $('#themeToggle');
+  function applyTheme(dark, save) {
+    const root = document.documentElement;
+    root.classList.add('theme-anim');
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    $('#themeColor')?.setAttribute('content', dark ? '#0c0b0a' : '#faf7f1');
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.setAttribute('aria-label', dark ? 'வெளிர் பயன்முறைக்கு மாற்று' : 'இருண்ட பயன்முறைக்கு மாற்று');
+    if (save) { try { localStorage.setItem('vv-theme', dark ? 'dark' : 'light'); } catch (_) {} }
+    const show = $('#showEmbed');
+    if (show) { const u = new URL(show.src); if (dark) u.searchParams.set('theme', '0'); else u.searchParams.delete('theme'); if (u.href !== show.src) show.src = u.href; }
+  }
+  applyTheme(isDark(), false);
+  themeBtn.addEventListener('click', () => applyTheme(!isDark(), true));
 
   /* ---------- Reveal ---------- */
   const rv = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }), { threshold: 0.1 });
