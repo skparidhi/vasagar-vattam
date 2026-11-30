@@ -32,8 +32,8 @@
   --radius: 1.375rem;
   --radius-sm: .875rem;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --ta: "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ta-serif: "Noto Serif Tamil", "Noto Sans Tamil", Georgia, serif;
+  --ta: "Anek Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ta-serif: "Anek Tamil", system-ui, sans-serif;
   --num: system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Fluid type scale: rem floor/ceiling keep zoom working; the vw part only interpolates */
@@ -173,7 +173,7 @@ button { font: inherit; color: inherit; }
 .btn-small { min-height: 2.5rem; padding: .4rem 1rem; font-size: var(--fs-sm); background: var(--ink); color: var(--bg); }
 
 /* ---------- Type ---------- */
-h2 { font-family: var(--ta-serif); font-weight: 700; font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -.02em; margin: .15em 0 0; text-wrap: balance; }
+h2 { font-family: var(--ta-serif); font-weight: 700; font-size: var(--fs-h2); line-height: 1.22; letter-spacing: -.008em; margin: .15em 0 0; text-wrap: balance; }
 h3 { font-size: var(--fs-h3); line-height: 1.35; letter-spacing: -.01em; margin: .4em 0 .3em; }
 .eyebrow { margin: 0; color: var(--accent); font-weight: 600; font-size: var(--fs-sm); letter-spacing: .02em; }
 .lede { font-size: var(--fs-lg); line-height: 1.65; color: var(--ink-2); max-width: 36em; margin: 0 auto; text-wrap: pretty; }
@@ -238,7 +238,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.35; letter-spacing: -.01em; margin:
 /* Title */
 .display {
   font-family: var(--ta-serif); font-weight: 800;
-  font-size: var(--fs-display); line-height: 1.08; letter-spacing: -.03em;
+  font-size: var(--fs-display); line-height: 1.1; letter-spacing: -.012em;
   margin: .05em 0 .1em; text-wrap: balance;
   background: var(--title-grad); background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
