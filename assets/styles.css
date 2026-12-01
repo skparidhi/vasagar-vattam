@@ -261,7 +261,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.35; letter-spacing: -.01em; margin:
 .stats div { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .8rem .4rem; min-width: 0; }
 .stats div:nth-child(even)::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--line); }
 .stats div:nth-child(n+3)::after { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 1px; background: var(--line); }
-.stats .si { order: 1; font-size: 1.1rem; line-height: 1; margin-bottom: .25rem; }
+.stats .si { order: 1; width: 1.4rem; height: 1.4rem; margin-bottom: .3rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .stats dd { order: 2; margin: 0; font: 700 clamp(1.5rem, 1.2rem + 1.5vw, 2.2rem)/1.1 var(--num); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
 .stats dt { order: 3; color: var(--ink-3); font-size: var(--fs-xs); line-height: 1.35; text-align: center; }
 @media (min-width: 40em) {
@@ -531,9 +531,14 @@ h3 { font-size: var(--fs-h3); line-height: 1.35; letter-spacing: -.01em; margin:
 .voice-cta { justify-content: center; gap: .55rem; color: var(--ink); border-style: dashed; border-width: 1.5px; background: transparent; box-shadow: none; transition: background .2s, transform .12s ease-out; }
 .voice-cta:hover { background: var(--card); text-decoration: none; }
 .voice-cta:active { transform: scale(.985); }
-.voice-cta .cta-ico { font-size: 1.8rem; line-height: 1; }
+.voice-cta .cta-ico { width: 2.75rem; height: 2.75rem; padding: .65rem; border-radius: 50%; background: color-mix(in srgb, var(--accent-fill) 18%, transparent); fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .voice-cta b { font-size: var(--fs-h3); line-height: 1.35; }
 .voice-cta > span:not(.cta-ico):not(.cta-go) { color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.6; }
 .voice-cta .cta-go { margin-top: .4rem; color: var(--accent); font-weight: 700; font-size: var(--fs-sm); }
 /* When more voices arrive, the rest flow into an even grid under the featured one */
 @media (min-width: 56em) { .voices[data-count]:not([data-count="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .voices[data-count]:not([data-count="1"]) .voice-featured { grid-column: 1 / -1; } }
+
+.sheet-close { display: grid; place-items: center; }
+.sheet-close svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.btn .ic { width: 1em; height: 1em; fill: currentColor; flex: none; }
+.foot .credit { margin-top: .6rem; font-size: var(--fs-xs); color: var(--ink-3); }

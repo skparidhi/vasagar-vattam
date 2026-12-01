@@ -128,7 +128,7 @@
         </ul>
         <div class="latest-actions">
           ${latest.episode
-            ? `<a class="btn btn-primary" href="https://open.spotify.com/episode/${latest.episode}" target="_blank" rel="noopener">▶ கேளுங்கள்</a>`
+            ? `<a class="btn btn-primary" href="https://open.spotify.com/episode/${latest.episode}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>கேளுங்கள்</a>`
             : (latest.post ? `<a class="btn btn-primary" href="${esc(latest.post)}" target="_blank" rel="noopener">X பதிவு</a>` : '')}
           <button class="btn btn-glass" type="button" data-open>விவரங்கள்</button>
         </div>
@@ -222,7 +222,7 @@
       </figure>`;
     box.innerHTML = T.map((t, i) => card(t, i === 0)).join('') + `
       <a class="voice voice-cta" href="https://x.com/vasagar_vattam/status/2078888465870270969" target="_blank" rel="noopener">
-        <span class="cta-ico" aria-hidden="true">✍️</span>
+        <svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="M14.5 7.5l3 3"/></svg>
         <b>உங்கள் அனுபவத்தையும் பகிருங்கள்</b>
         <span>ஒரு கூட்டம் உங்களைத் தொட்டதா? குழுவில் எழுதுங்கள் — இங்கே இடம்பெறலாம்.</span>
         <span class="cta-go">குழுவில் எழுத <span aria-hidden="true">→</span></span>
@@ -321,7 +321,7 @@
         ${e.storyLink ? `<a class="btn btn-glass" href="${esc(e.storyLink)}" target="_blank" rel="noopener">கதையை வாசிக்க</a>` : ''}
         ${e.post ? `<a class="btn btn-glass" href="${esc(e.post)}" target="_blank" rel="noopener">X அறிவிப்பு</a>` : ''}
       </div>
-      ${e.episode ? `<div class="player"><div id="spotifyPlayer"></div><p class="player-hint" id="playerHint" hidden>▶ இசைக்க, பிளேயரில் உள்ள Play-ஐ அழுத்துங்கள்.</p></div>` : ''}`;
+      ${e.episode ? `<div class="player"><div id="spotifyPlayer"></div><p class="player-hint" id="playerHint" hidden>இசைக்க, பிளேயரில் உள்ள Play-ஐ அழுத்துங்கள்.</p></div>` : ''}`;
     if (e.episode) mountPlayer(e, !!opts.autoplay);
     sheet.hidden = false; scrim.hidden = false;
     document.documentElement.style.overflow = 'hidden';
