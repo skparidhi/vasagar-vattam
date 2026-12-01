@@ -205,6 +205,31 @@
   }));
   renderArchive();
 
+  /* ---------- Testimonials ---------- */
+  (() => {
+    const box = $('#voices-list'); const T = window.VV_TESTIMONIALS || [];
+    if (!box) return;
+    if (!T.length) { $('#voices').hidden = true; return; }
+    const card = (t, featured) => `
+      <figure class="voice${featured ? ' voice-featured' : ''}">
+        <svg class="qmark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9.5 6.4 2.2 19.2 0l2 5.3C14 7.4 10.5 11.6 10.2 18H19v18H0Zm28 0V22C28 9.5 34.4 2.2 47.2 0l2 5.3C42 7.4 38.5 11.6 38.2 18H47v18H28Z"/></svg>
+        <blockquote>${esc(t.quote)}</blockquote>
+        <figcaption>
+          ${t.avatar ? `<img src="${t.avatar}" alt="" width="56" height="56" loading="lazy">` : `<span class="ini">${esc((t.name || '?').slice(0, 1))}</span>`}
+          <span class="who"><b>${esc(t.name)}</b><span>${esc(t.role || '')}${t.meeting ? ` · கூட்டம் ${t.meeting}` : ''}</span></span>
+          ${t.link ? `<a class="src" href="${esc(t.link)}" target="_blank" rel="noopener" aria-label="${esc(t.name)} — X பதிவு">${esc(t.handle || 'X')} <span aria-hidden="true">↗</span></a>` : ''}
+        </figcaption>
+      </figure>`;
+    box.innerHTML = T.map((t, i) => card(t, i === 0)).join('') + `
+      <a class="voice voice-cta" href="https://x.com/vasagar_vattam/status/2078888465870270969" target="_blank" rel="noopener">
+        <span class="cta-ico" aria-hidden="true">✍️</span>
+        <b>உங்கள் அனுபவத்தையும் பகிருங்கள்</b>
+        <span>ஒரு கூட்டம் உங்களைத் தொட்டதா? குழுவில் எழுதுங்கள் — இங்கே இடம்பெறலாம்.</span>
+        <span class="cta-go">குழுவில் எழுத <span aria-hidden="true">→</span></span>
+      </a>`;
+    box.dataset.count = String(T.length);
+  })();
+
   /* ---------- Spring (damping ratio + response, Apple-style) ---------- */
   function spring({ from, to, velocity = 0, damping = 1, response = 0.4, onUpdate, onDone }) {
     const k = Math.pow((2 * Math.PI) / response, 2);
