@@ -6,3 +6,4 @@ __pycache__/
 data/show_embed.html
 data/rss.xml
 data/spotify_show.json
+_preview*.html
