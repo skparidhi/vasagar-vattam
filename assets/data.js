@@ -440,6 +440,9 @@ window.VV_EVENTS = [
   "type": "சிறுகதை வாசிப்பு",
   "story": "அம்மை",
   "author": "நர்சிம்",
+  "episode": "5QbY83zgDpjMbyLPfVCYxq",
+  "length": "2:21:49",
+  "storyLink": "https://narsimp.com/ammaistory/",
   "poster": "assets/posters/42.jpg"
  }
 ];
