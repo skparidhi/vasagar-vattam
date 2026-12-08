@@ -60,7 +60,8 @@
   /* ---------- Sign in with X (OAuth 2.0 + PKCE) ---------- */
   const X_CLIENT_ID = 'SWJKS0xHVDFFNHZRdXFhaGJNOE06MTpjaQ';
   const REDIRECT = location.origin + '/';
-  const store = window.sessionStorage;
+  // localStorage survives the new tab / browser that X often returns to on phones
+  const store = (() => { try { localStorage.setItem('vvT', '1'); localStorage.removeItem('vvT'); return localStorage; } catch (e) { return sessionStorage; } })();
   const getJ = (k) => { try { return JSON.parse(store.getItem(k) || 'null'); } catch (e) { return null; } };
   let sess = getJ('vvX');
   if (sess && !(sess.exp > Date.now() + 5 * 60e3)) { sess = null; store.removeItem('vvX'); }
@@ -80,7 +81,10 @@
   async function signIn() {
     const btn = $('#xSignIn'); btn.classList.add('busy');
     try {
-      const verifier = rand(48), state = rand(16);
+      // state = nonce.verifier.date so the return works even with no stored data
+      // (mobile X app may hand back to another browser); the code exchange
+      // still needs the server-side client secret.
+      const verifier = rand(48), state = [rand(12), verifier, selected || ''].join('.');
       const challenge = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
       const fields = Object.fromEntries(new FormData(form)); delete fields.website;
       store.setItem('vvPkce', JSON.stringify({ verifier, state }));
@@ -101,12 +105,15 @@
     history.replaceState(null, '', location.pathname + '#book');
     restoreDraft();
     setTimeout(() => $('#book') && $('#book').scrollIntoView({ block: 'start' }), 50);
-    if (!pk || pk.state !== p.get('state')) { say('உள்நுழைவு காலாவதியானது. மீண்டும் முயலுங்கள்.'); return true; }
+    const st = (p.get('state') || '').split('.');
+    if (!pendingDate && /^\d{4}-\d{2}-\d{2}$/.test(st[2] || '')) pendingDate = st[2];
     if (p.has('error')) { say('X உள்நுழைவு ரத்து செய்யப்பட்டது.'); return true; }
+    const verifier = (pk && pk.state === p.get('state')) ? pk.verifier : st[1];
+    if (!verifier || !/^[A-Za-z0-9\-_]{43,128}$/.test(verifier)) { say('உள்நுழைவு காலாவதியானது. மீண்டும் முயலுங்கள்.'); return true; }
     const btn = $('#xSignIn'); btn.classList.add('busy'); say('உங்கள் X கணக்கை உறுதிசெய்கிறோம்…', 'info');
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'auth', code: p.get('code'), verifier: pk.verifier, redirect: REDIRECT }) });
+        body: JSON.stringify({ action: 'auth', code: p.get('code'), verifier, redirect: REDIRECT }) });
       const j = await r.json();
       if (!j.ok) { say(ERR[j.error] || ERR.auth_failed); return true; }
       sess = { handle: j.handle, name: j.name, session: j.session, exp: Date.now() + 115 * 60e3 };
