@@ -162,7 +162,7 @@ function doPost(e) {
   const when = new Date(date + 'T21:30:00+05:30');
   if (new Date(date + 'T12:00:00Z').getUTCDay() !== 6) return out_({ ok: false, error: 'not_saturday' });
   const now = Date.now();
-  if (when.getTime() - now < 48 * 3600e3) return out_({ ok: false, error: 'too_soon' });
+  if (when.getTime() - now < 8 * 3600e3) return out_({ ok: false, error: 'too_soon' });
   if (when.getTime() - now > MAX_WEEKS * 7 * 864e5) return out_({ ok: false, error: 'too_far' });
   if (!String(d.story || '').trim() || !String(d.author || '').trim()) return out_({ ok: false, error: 'missing' });
 

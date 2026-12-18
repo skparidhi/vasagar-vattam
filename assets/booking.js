@@ -4,7 +4,7 @@
   'use strict';
   const API = window.VV_BOOKING_API || 'https://script.google.com/macros/s/AKfycbzKbsVCaUJboXf4-OohgsGNAcIkyzhdxitRV9tjqlIziO64vxk0r4cqnqhrVq9cvYBU/exec';
   const WEEKS = 8;
-  const MIN_LEAD = 48 * 3600e3; // stop booking a Saturday 2 days before
+  const MIN_LEAD = 8 * 3600e3; // stop booking a Saturday 8 hours before (1:30 pm IST)
   const IST = 5.5 * 3600e3;
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
