@@ -356,7 +356,8 @@ window.VV_EVENTS = [
   "episode": "4YrkVbcI0ZUFZjLBPGmtX2",
   "length": "24:59",
   "author": "கலைச்செல்வி",
-  "poster": "assets/posters/35.jpg"
+  "poster": "assets/posters/35.jpg",
+  "posterLg": "assets/posters/lg/35.webp"
  },
  {
   "n": 36,
@@ -368,7 +369,8 @@ window.VV_EVENTS = [
   "author": "வைக்கம் முஹம்மது பஷீர்",
   "episode": "1i20igrYH0rEIpd2eV31im",
   "length": "50:17",
-  "poster": "assets/posters/36.jpg"
+  "poster": "assets/posters/36.jpg",
+  "posterLg": "assets/posters/lg/36.webp"
  },
  {
   "n": 37,
@@ -380,7 +382,8 @@ window.VV_EVENTS = [
   "author": "பா. திருச்செந்தாழை",
   "episode": "3q5kCTfDcSiDoz9xLqKd70",
   "length": "36:07",
-  "poster": "assets/posters/37.jpg"
+  "poster": "assets/posters/37.jpg",
+  "posterLg": "assets/posters/lg/37.webp"
  },
  {
   "n": 38,
@@ -392,7 +395,8 @@ window.VV_EVENTS = [
   "author": "சௌ.சுந்தர்ராஜ்",
   "episode": "3cXhbB3aoH68VfHOxdXZiv",
   "length": "52:11",
-  "poster": "assets/posters/38.jpg"
+  "poster": "assets/posters/38.jpg",
+  "posterLg": "assets/posters/lg/38.webp"
  },
  {
   "n": 39,
@@ -404,7 +408,8 @@ window.VV_EVENTS = [
   "length": "1:12:38",
   "story": "சாகித்ய அகாடமி · மீண்டு வர முடியும்",
   "author": "தாமோதரன். எஸ்",
-  "poster": "assets/posters/39.jpg"
+  "poster": "assets/posters/39.jpg",
+  "posterLg": "assets/posters/lg/39.webp"
  },
  {
   "n": 40,
@@ -417,7 +422,8 @@ window.VV_EVENTS = [
   "episode": "1xRmD1NFrLWPHZJWYaPHYj",
   "length": "1:04:07",
   "storyLink": "https://www.sirukathaigal.com/%E0%AE%85%E0%AE%B4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AF%81%E0%AE%9F%E0%AE%B0%E0%AF%8D/",
-  "poster": "assets/posters/40.jpg"
+  "poster": "assets/posters/40.jpg",
+  "posterLg": "assets/posters/lg/40.webp"
  },
  {
   "n": 41,
@@ -430,7 +436,8 @@ window.VV_EVENTS = [
   "episode": "5rnKCQlql3OyAVmifJJFvY",
   "length": "52:23",
   "storyLink": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0565.html",
-  "poster": "assets/posters/41.jpg"
+  "poster": "assets/posters/41.jpg",
+  "posterLg": "assets/posters/lg/41.webp"
  },
  {
   "n": 42,
@@ -443,6 +450,35 @@ window.VV_EVENTS = [
   "episode": "5QbY83zgDpjMbyLPfVCYxq",
   "length": "2:21:49",
   "storyLink": "https://narsimp.com/ammaistory/",
-  "poster": "assets/posters/42.jpg"
+  "poster": "assets/posters/42.jpg",
+  "posterLg": "assets/posters/lg/42.webp"
+ },
+ {
+  "n": 43,
+  "date": "2026-12-12",
+  "reader": "@rahmandasan_arr",
+  "post": "https://x.com/vasagar_vattam/status/2131738617831948417",
+  "type": "சிறுகதை வாசிப்பு",
+  "story": "ராஜா வந்திருக்கிறார்",
+  "author": "கு. அழகிரிசாமி",
+  "episode": "4JoHbgULpf1y90qiqugTgx",
+  "length": "48:37",
+  "storyLink": "https://www.valaitamil.com/ku-alagirisamy-raja-vanthirukirar_1677.html",
+  "poster": "assets/posters/43.jpg",
+  "posterLg": "assets/posters/lg/43.webp"
+ },
+ {
+  "n": 44,
+  "date": "2026-12-19",
+  "reader": "@gocoolja",
+  "post": "https://x.com/vasagar_vattam/status/2134050249174073725",
+  "type": "சிறுகதை வாசிப்பு",
+  "story": "கணையாழியின் கனவு",
+  "author": "கல்கி",
+  "episode": "3eMWCKAIgLCEPa7D2IffQX",
+  "length": "1:26:08",
+  "storyLink": "https://ta.wikisource.org/wiki/%E0%AE%95%E0%AE%A3%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%B4%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AE%A9%E0%AE%B5%E0%AF%81",
+  "poster": "assets/posters/44.jpg",
+  "posterLg": "assets/posters/lg/44.webp"
  }
 ];

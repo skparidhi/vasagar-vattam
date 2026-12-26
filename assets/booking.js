@@ -49,7 +49,7 @@
 
   function pick(iso) {
     selected = iso;
-    $('#bookDate').textContent = fmt(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · இரவு 9:30';
+    $('#bookDate').textContent = fmt(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '\nஇரவு 9:30';
     $('#bookDate').classList.add('chosen');
     submit.disabled = false; msg.textContent = ''; msg.className = 'form-msg';
     render();
@@ -145,6 +145,7 @@
       const r = await fetch(API, { cache: 'no-store' });
       const j = await r.json();
       taken = {}; (j.slots || []).forEach((s) => { taken[s.date] = s; });
+      document.dispatchEvent(new CustomEvent('vv:slots', { detail: j.slots || [] })); // the hero shows the booked story
       if (selected && taken[selected]) { selected = null; submit.disabled = true; $('#bookDate').textContent = 'ஒரு காலியான தேதியைத் தேர்ந்தெடுங்கள்'; $('#bookDate').classList.remove('chosen'); }
       loaded = true; note.hidden = true;
     } catch (err) {

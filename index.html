@@ -5,34 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>வாசகர் வட்டம் · ஒவ்வொரு சனிக்கிழமை இரவு தமிழ்ச் சிறுகதை வாசிப்பு</title>
 <meta name="description" content="வாசகர் வட்டம் — ஒவ்வொரு சனிக்கிழமை இரவு 9:30 மணிக்கு X Spaces-ல் தமிழ்ச் சிறுகதைகளை ஒன்றாக வாசிக்கும் வட்டம். பதிவுகளை Spotify-ல் கேளுங்கள்.">
-<meta name="theme-color" content="#faf7f1" id="themeColor">
+<meta name="theme-color" content="#f1f6e6" id="themeColor">
 <meta name="color-scheme" content="light dark">
 <script>
-  /* Apply the saved theme before first paint (light is the default) */
+  /* Before first paint: mark that scripts run, and apply the saved theme (light is the default) */
   (function () {
-    try { var t = localStorage.getItem('vv-theme'); } catch (e) {}
-    if (t === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); document.getElementById('themeColor').setAttribute('content', '#0c0b0a'); }
+    var r = document.documentElement, t; r.classList.add('js');
+    try { t = localStorage.getItem('vv-theme'); } catch (e) {}
+    if (t === 'dark') { r.setAttribute('data-theme', 'dark'); document.getElementById('themeColor').setAttribute('content', '#0d1613'); }
   })();
 </script>
 <meta property="og:title" content="வாசகர் வட்டம்">
 <meta property="og:description" content="ஒவ்வொரு சனிக்கிழமை இரவு 9:30 · X Spaces-ல் தமிழ்ச் சிறுகதை வாசிப்பு">
-<meta property="og:image" content="https://vasagar.in/assets/posters/42.jpg">
+<meta property="og:image" content="https://vasagar.in/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="வாசகர் வட்டம். சனிக்கிழமை இரவு 9:30, X Spaces-ல் தமிழ்ச் சிறுகதை வாசிப்பு">
 <meta property="og:url" content="https://vasagar.in/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@vasagar_vattam">
 <link rel="icon" href="assets/logo.jpg">
 <link rel="apple-touch-icon" href="assets/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=23">
+<link rel="preload" href="assets/fonts/anek-tamil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/anek-tamil-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css?v=24">
 </head>
 <body>
 <a class="skip" href="#main">முதன்மை உள்ளடக்கத்துக்குச் செல்</a>
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="வாசகர் வட்டம் — முகப்பு">
-    <img src="assets/logo.jpg" alt="" width="32" height="32">
+    <img src="assets/logo.jpg" alt="" width="36" height="36">
     <span>வாசகர் வட்டம்</span>
   </a>
   <nav class="nav-links" aria-label="பிரிவுகள்">
@@ -46,9 +49,8 @@
     <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
-  <a class="btn btn-small nav-join" href="#join">இணைய</a>
   <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="பட்டி" aria-expanded="false" aria-controls="menu">
-    <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
     <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
   </button>
 </header>
@@ -58,42 +60,50 @@
   <a href="#posters">சமீபத்திய கூட்டங்கள்</a>
   <a href="#listen">கேளுங்கள்</a>
   <a href="#archive">காப்பகம்</a>
-  <a class="btn btn-primary" href="#join">குழுவில் இணைய</a>
+  <a href="#join">குழுவில் இணைய</a>
 </nav>
 
 <main id="main">
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="fan" id="fan" aria-hidden="true"></div>
-    <a class="live-pill reveal" href="#next"><span class="pulse"></span><span id="heroNext">அடுத்த கூட்டம் · சனி இரவு 9:30</span><span class="pill-arrow">›</span></a>
-    <h1 class="display reveal">வாசகர் வட்டம்</h1>
-    <p class="motto reveal">நூற்பல கல் · நுண்ணறிவு கொள்</p>
-    <p class="inspired reveal">Inspired from <a href="https://x.com/iiscperavai" target="_blank" rel="noopener">@iiscperavai</a> Vasagar Vattam</p>
-    <p class="lede reveal">ஒவ்வொரு சனிக்கிழமை இரவு <strong>9:30</strong> மணிக்கு,<br class="br-wide"> ஒரு சிறுகதையை ஒன்றாக வாசிக்கிறோம், கேட்கிறோம், பேசுகிறோம்.</p>
-    <div class="cta-row reveal">
-      <a class="btn btn-primary" href="#next">அடுத்த கூட்டம்</a>
-      <a class="btn btn-glass" href="#listen"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>பதிவுகளைக் கேளுங்கள்</a>
-      <a class="btn btn-glass" href="#book"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9.5 15l2 2 3.5-3.5"/></svg>வாசிக்க முன்பதிவு</a>
+  <!-- THE DOOR: the title is drawn on #paper, the clock of letters behind it on #night (assets/scene.js) -->
+  <section class="threshold" id="top">
+    <div class="walk" id="walk">
+      <div class="stage" id="stage" aria-hidden="true">
+        <canvas id="night"></canvas>
+        <div class="face" id="face">
+          <p class="face-when" id="faceWhen">சனி இரவு 9:30</p>
+          <p class="face-story" id="faceStory">அடுத்த கூட்டம்</p>
+          <p class="face-by" id="faceBy"></p>
+        </div>
+        <canvas id="paper"></canvas>
+      </div>
+      <div class="entry" id="entry">
+        <h1 class="title" id="title"><span>வாசகர் வட்டம்</span></h1>
+        <a class="tonight" href="#next">
+          <span class="tonight-when" id="heroNext">அடுத்த கூட்டம் · சனி இரவு 9:30</span>
+          <span class="tonight-story" id="heroStory" hidden></span>
+          <span class="tonight-by" id="heroBy" hidden></span>
+        </a>
+        <div class="creed">
+          <p class="motto"><span>நூற்பல கல்</span><i> · </i><span>நுண்ணறிவு கொள்</span></p>
+          <p class="inspired">Inspired from <a href="https://x.com/iiscperavai" target="_blank" rel="noopener">@iiscperavai</a> Vasagar Vattam</p>
+        </div>
+        <div class="invite">
+          <p class="lede">ஒவ்வொரு சனிக்கிழமை இரவு <strong>9:30</strong> மணிக்கு, ஒரு சிறுகதையை ஒன்றாக வாசிக்கிறோம், கேட்கிறோம், பேசுகிறோம்.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#next">அடுத்த கூட்டம்</a>
+            <a class="btn" href="#listen">பதிவுகளைக் கேளுங்கள்</a>
+            <a class="btn" href="#book">வாசிக்க முன்பதிவு</a>
+          </div>
+        </div>
+        <a class="door-hit" id="doorHit" href="#next" tabindex="-1" aria-hidden="true"></a>
+      </div>
     </div>
-    <dl class="stats reveal" id="stats">
-      <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg><dd data-stat="meetings">42</dd><dt>கூட்டங்கள்</dt></div>
-      <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18.2 14.8c1.5.8 2.5 2.6 2.8 5.2"/></svg><dd data-stat="readers">—</dd><dt>வாசிப்பாளர்கள்</dt></div>
-      <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="M14.5 7.5l3 3"/></svg><dd data-stat="authors">—</dd><dt>எழுத்தாளர்கள்</dt></div>
-      <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/></svg><dd data-stat="episodes">—</dd><dt>அத்தியாயங்கள்</dt></div>
-    </dl>
-  </section>
 
-  <!-- NEXT MEETING -->
-  <section class="section" id="next">
-    <div class="section-head">
-      <p class="eyebrow">அடுத்த கூட்டம்</p>
-      <h2>சனிக்கிழமை இரவு, X Spaces-ல்.</h2>
-    </div>
-    <div class="next-grid">
-      <article class="card card-next">
-        <p class="kicker">அடுத்த சந்திப்பு</p>
+    <!-- NEXT MEETING -->
+    <div class="next" aria-labelledby="nextTitle" role="region">
+      <span class="anchor" id="next" tabindex="-1"></span>
+      <div class="next-in">
+        <h2 id="nextTitle">சனிக்கிழமை இரவு, <span class="nb">X Spaces-ல்.</span></h2>
         <p class="next-date" id="nextDate">—</p>
         <p class="next-time">இரவு 9:30 மணி · இந்திய நேரம்</p>
         <div class="countdown" id="countdown" aria-live="off">
@@ -102,96 +112,104 @@
           <div><span data-cd="m">0</span><small>நிமிடம்</small></div>
           <div><span data-cd="s">0</span><small>விநாடி</small></div>
         </div>
-        <p class="muted">கதையும் வாசிப்பாளரும் வாரந்தோறும் <a href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">@vasagar_vattam</a> பக்கத்தில் அறிவிக்கப்படும். நினைவூட்டலுக்கு Space-ல் “Set reminder” அழுத்துங்கள்.</p>
         <div class="remind-row">
-          <a class="btn btn-primary" href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">X-ல் நினைவூட்டல் அமைக்க</a>
-          <a class="btn btn-glass" target="_blank" rel="noopener" id="remindGoogle"
+          <a class="btn btn-primary" href="https://x.com/vasagar_vattam" target="_blank" rel="noopener"><span><span class="nb">X-ல்</span> நினைவூட்டல் அமைக்க</span></a>
+          <a class="btn" target="_blank" rel="noopener" id="remindGoogle"
              href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E0%AE%B5%E0%AE%BE%E0%AE%9A%E0%AE%95%E0%AE%B0%E0%AF%8D%20%E0%AE%B5%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D%20%E2%80%94%20X%20Spaces&amp;dates=20261205T160000Z/20261205T173000Z&amp;recur=RRULE:FREQ%3DWEEKLY;BYDAY%3DSA&amp;ctz=Asia/Kolkata&amp;location=https://x.com/vasagar_vattam&amp;details=%E0%AE%92%E0%AE%B5%E0%AF%8D%E0%AE%B5%E0%AF%8A%E0%AE%B0%E0%AF%81%20%E0%AE%9A%E0%AE%A9%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%B4%E0%AE%AE%E0%AF%88%20%E0%AE%87%E0%AE%B0%E0%AE%B5%E0%AF%81%209:30%20%C2%B7%20https://x.com/vasagar_vattam">Google Calendar</a>
         </div>
-      </article>
-      <article class="card card-latest" id="latest" tabindex="0" role="button" aria-label="சமீபத்திய கூட்டத்தின் விவரங்கள்"></article>
+        <p class="muted">கதையும் வாசிப்பாளரும் வாரந்தோறும் <a href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">@vasagar_vattam</a> பக்கத்தில் அறிவிக்கப்படும். நினைவூட்டலுக்கு <span class="nb">Space-ல்</span> “Set reminder” அழுத்துங்கள்.</p>
+        <p class="clock-note">247 தமிழ் எழுத்துகளால் ஆன கடிகாரம். சனி இரவு, வெளிச்சம் <span class="nb">‘ஃ’-ஐத்</span> தொடும்போது வாசிப்பு தொடங்கும்.</p>
+      </div>
     </div>
   </section>
 
-  <!-- BOOK A READING SLOT -->
-  <section class="section" id="book">
-    <div class="section-head">
-      <p class="eyebrow">வாசிப்பு முன்பதிவு</p>
+  <!-- BOOK A READING SLOT: every Saturday is a door -->
+  <section class="book night" id="book" data-tone="night">
+    <div class="wrap book-head">
       <h2>நீங்கள் வாசிக்க ஒரு சனிக்கிழமை.</h2>
       <p class="lede-sm">காலியான ஒரு தேதியைத் தேர்ந்தெடுத்து, நீங்கள் வாசிக்க விரும்பும் கதையைச் சொல்லுங்கள். முதலில் பதிவு செய்பவருக்கே அந்தச் சனிக்கிழமை.</p>
     </div>
-    <div class="book-grid">
-      <div class="card slots-card">
-        <div class="slots-head">
-          <p class="kicker">வரும் சனிக்கிழமைகள் · இரவு 9:30</p>
-          <p class="legend"><span class="dot dot-free"></span>காலி <span class="dot dot-taken"></span>பதிவானது</p>
-        </div>
-        <ol class="slots" id="slots" aria-label="வரும் சனிக்கிழமைகள்"></ol>
-        <p class="muted slots-note" id="slotsNote" hidden></p>
+    <div class="wrap street">
+      <div class="slots-head">
+        <p class="kicker">வரும் சனிக்கிழமைகள் · இரவு 9:30</p>
+        <p class="legend"><span class="dot dot-free"></span>காலி <span class="dot dot-taken"></span>பதிவானது</p>
       </div>
-      <div class="card book-card" id="bookCard">
+      <ol class="slots" id="slots" aria-label="வரும் சனிக்கிழமைகள்"></ol>
+      <p class="muted slots-note" id="slotsNote" hidden></p>
+      <svg class="spill" id="spill" aria-hidden="true"><defs><linearGradient id="pour" x2="0" y2="1"><stop stop-color="#f7a927"/><stop offset=".5" stop-color="#ffd382"/><stop offset="1" stop-color="#fff3cf"/></linearGradient></defs><path fill="url(#pour)"/></svg>
+    </div>
+    <div class="wrap">
+      <div class="book-card" id="bookCard">
         <form class="book-form" id="bookForm" novalidate>
-          <p class="kicker">தேர்ந்த தேதி</p>
-          <p class="book-date" id="bookDate">ஒரு காலியான தேதியைத் தேர்ந்தெடுங்கள்</p>
-          <div class="field xauth" id="xAuth">
-            <span class="label">X கணக்கு <b aria-hidden="true">*</b></span>
-            <button type="button" class="btn-x" id="xSignIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              <span>X மூலம் உறுதிசெய்யுங்கள்</span>
-            </button>
-            <div class="x-who" id="xWho" hidden>
-              <svg class="x-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
-              <span><strong id="xHandle"></strong><small>X மூலம் உறுதிசெய்யப்பட்டது</small></span>
-              <button type="button" class="linkish" id="xOut">மாற்று</button>
-            </div>
-            <p class="hint" id="xHint">உங்கள் X பயனர் பெயரை உறுதிசெய்ய மட்டுமே. நாங்கள் எதையும் பதிவிடவோ படிக்கவோ மாட்டோம்.</p>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="bkName">உங்கள் பெயர்</label>
-              <input id="bkName" name="name" maxlength="60" autocomplete="name">
-            </div>
-            <div class="field">
-              <label for="bkType">வாசிப்பு வகை</label>
-              <select id="bkType" name="type">
-                <option>சிறுகதை வாசிப்பு</option>
-                <option>கவிதை வாசிப்பு</option>
-                <option>கட்டுரை வாசிப்பு</option>
-                <option>நாவல் பகுதி வாசிப்பு</option>
-                <option>நூல் அறிமுகம்</option>
-                <option>மற்றவை</option>
-              </select>
+          <div class="book-side">
+            <p class="kicker">தேர்ந்த தேதி</p>
+            <p class="book-date" id="bookDate">ஒரு காலியான தேதியைத் தேர்ந்தெடுங்கள்</p>
+            <div class="field xauth" id="xAuth">
+              <span class="label">X கணக்கு <b aria-hidden="true">*</b></span>
+              <button type="button" class="btn-x" id="xSignIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <span>X மூலம் உறுதிசெய்யுங்கள்</span>
+              </button>
+              <div class="x-who" id="xWho" hidden>
+                <svg class="x-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+                <span><strong id="xHandle"></strong><small>X மூலம் உறுதிசெய்யப்பட்டது</small></span>
+                <button type="button" class="linkish" id="xOut">மாற்று</button>
+              </div>
+              <p class="hint" id="xHint">உங்கள் X பயனர் பெயரை உறுதிசெய்ய மட்டுமே. நாங்கள் எதையும் பதிவிடவோ படிக்கவோ மாட்டோம்.</p>
             </div>
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="bkStory">கதையின் பெயர் <b aria-hidden="true">*</b></label>
-              <input id="bkStory" name="story" required maxlength="140">
+          <div class="book-fields">
+            <div class="field-row">
+              <div class="field">
+                <label for="bkStory">கதையின் பெயர் <b aria-hidden="true">*</b></label>
+                <input id="bkStory" name="story" required maxlength="140">
+              </div>
+              <div class="field">
+                <label for="bkAuthor">எழுத்தாளர் <b aria-hidden="true">*</b></label>
+                <input id="bkAuthor" name="author" required maxlength="80">
+              </div>
             </div>
-            <div class="field">
-              <label for="bkAuthor">எழுத்தாளர் <b aria-hidden="true">*</b></label>
-              <input id="bkAuthor" name="author" required maxlength="80">
+            <div class="field-row">
+              <div class="field">
+                <label for="bkName">உங்கள் பெயர்</label>
+                <input id="bkName" name="name" maxlength="60" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="bkType">வாசிப்பு வகை</label>
+                <select id="bkType" name="type">
+                  <option>சிறுகதை வாசிப்பு</option>
+                  <option>கவிதை வாசிப்பு</option>
+                  <option>கட்டுரை வாசிப்பு</option>
+                  <option>நாவல் பகுதி வாசிப்பு</option>
+                  <option>நூல் அறிமுகம்</option>
+                  <option>மற்றவை</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bkLink">கதை இணைப்பு <small>(இருந்தால்)</small></label>
+                <input id="bkLink" name="link" type="url" maxlength="300" inputmode="url" placeholder="https://">
+              </div>
+              <div class="field">
+                <label for="bkNote">குறிப்பு <small>(விருப்பம்)</small></label>
+                <textarea id="bkNote" name="note" rows="1" maxlength="500"></textarea>
+              </div>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="book-go">
+              <button class="btn btn-primary book-submit" type="submit" id="bookSubmit" disabled>முன்பதிவு செய்</button>
+              <p class="form-msg" id="bookMsg" role="status" aria-live="polite"></p>
             </div>
           </div>
-          <div class="field">
-            <label for="bkLink">கதை இணைப்பு <small>(இருந்தால்)</small></label>
-            <input id="bkLink" name="link" type="url" maxlength="300" inputmode="url" placeholder="https://">
-          </div>
-          <div class="field">
-            <label for="bkNote">குறிப்பு <small>(விருப்பம்)</small></label>
-            <textarea id="bkNote" name="note" rows="2" maxlength="500"></textarea>
-          </div>
-          <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-          <button class="btn btn-primary book-submit" type="submit" id="bookSubmit" disabled>முன்பதிவு செய்</button>
-          <p class="form-msg" id="bookMsg" role="status" aria-live="polite"></p>
         </form>
         <div class="book-done" id="bookDone" hidden tabindex="-1">
           <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           <h3>முன்பதிவு உறுதியானது</h3>
           <p id="doneText"></p>
           <div class="remind-row">
-            <a class="btn btn-primary" id="doneCal" target="_blank" rel="noopener" href="#">Google Calendar-ல் சேர்</a>
-            <button class="btn btn-glass" type="button" id="bookAgain">சரி</button>
+            <a class="btn btn-primary" id="doneCal" target="_blank" rel="noopener" href="#"><span>Google <span class="nb">Calendar-ல்</span> சேர்</span></a>
+            <button class="btn" type="button" id="bookAgain">சரி</button>
           </div>
           <p class="muted">மாற்றம் அல்லது ரத்து செய்ய <a href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">@vasagar_vattam</a> பக்கத்துக்குச் செய்தி அனுப்புங்கள்.</p>
         </div>
@@ -199,108 +217,129 @@
     </div>
   </section>
 
-  <!-- POSTERS -->
-  <section class="section section-wide" id="posters">
-    <div class="section-head">
+  <!-- POSTERS: a curved wall, lit by the poster in front of you -->
+  <section class="wall night" id="posters" data-tone="night">
+    <div class="wall-light" id="wallLight" aria-hidden="true"></div>
+    <div class="wrap wall-head">
       <h2>சமீபத்திய கூட்டங்கள்</h2>
     </div>
-    <div class="rail-wrap">
-      <button class="rail-btn prev" aria-label="முந்தைய" data-rail="-1">‹</button>
-      <ol class="rail" id="rail" aria-label="கூட்டச் சுவரொட்டிகள்"></ol>
-      <button class="rail-btn next" aria-label="அடுத்த" data-rail="1">›</button>
+    <ol class="rail" id="rail" aria-label="கூட்டச் சுவரொட்டிகள்" tabindex="0"></ol>
+    <div class="wall-nav">
+      <button class="icon-btn" type="button" aria-label="முந்தைய" data-rail="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="அடுத்த" data-rail="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </section>
 
-  <!-- LISTEN -->
-  <section class="section" id="listen">
-    <div class="section-head">
-      <p class="eyebrow">பாட்காஸ்ட்</p>
-      <h2>தவறவிட்டீர்களா? கேளுங்கள்.</h2>
-      <p class="lede-sm">ஒவ்வொரு கூட்டத்தின் பதிவும், அமைதிகள் நீக்கப்பட்டு, Spotify-ல்.</p>
+  <!-- LISTEN: each recording drawn as a ring from its own loudness -->
+  <section class="listen night" id="listen" data-tone="night">
+    <div class="wrap listen-grid">
+      <div class="listen-head">
+        <h2>தவறவிட்டீர்களா? கேளுங்கள்.</h2>
+        <p class="lede-sm">ஒவ்வொரு கூட்டத்தின் பதிவும், அமைதிகள் நீக்கப்பட்டு, <span class="nb">Spotify-ல்.</span></p>
+      </div>
+      <div class="ring" id="ring">
+        <canvas id="ringCanvas" aria-hidden="true"></canvas>
+        <button class="ring-play" id="ringPlay" type="button" aria-label="கேளுங்கள்">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11.5-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+        </button>
+      </div>
+      <div class="listen-now">
+        <div class="now" aria-live="polite">
+          <p class="now-title" id="nowTitle"></p>
+          <p class="now-meta" id="nowMeta"></p>
+        </div>
+        <div class="embed" id="ringEmbed"><div id="ringPlayer"></div></div>
+        <p class="player-hint" id="ringHint" hidden>இசைக்க, பிளேயரில் உள்ள <span class="nb">Play-ஐ</span> அழுத்துங்கள்.</p>
+      </div>
     </div>
-    <div class="listen-grid">
-      <div class="card embed-card">
-        <iframe id="showEmbed" title="வாசகர் வட்டம் — Spotify" loading="lazy" src="https://open.spotify.com/embed/show/6FFE7qmIGPGmriHDIn0i1q?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-      </div>
-      <div class="listen-side">
-        <a class="platform" href="https://open.spotify.com/show/6FFE7qmIGPGmriHDIn0i1q" target="_blank" rel="noopener">
-          <span class="pi pi-spotify" aria-hidden="true"></span><span><strong>Spotify</strong><small>பாட்காஸ்டைப் பின்தொடருங்கள்</small></span>
-        </a>
-        <a class="platform" href="https://podcasts.apple.com/in/podcast/x-%E0%AE%B5-%E0%AE%9A%E0%AE%95%E0%AE%B0-%E0%AE%B5%E0%AE%9F-%E0%AE%9F%E0%AE%AE/id6815009704" target="_blank" rel="noopener">
-          <span class="pi pi-apple" aria-hidden="true"></span><span><strong>Apple Podcasts</strong><small>iPhone, Mac-ல் கேளுங்கள்</small></span>
-        </a>
-        <a class="platform" href="https://www.youtube.com/playlist?list=PLDdRGA8yCl0A" target="_blank" rel="noopener">
-          <span class="pi pi-yt" aria-hidden="true"></span><span><strong>YouTube</strong><small>பதிவுகள் பட்டியல்</small></span>
-        </a>
-        <a class="platform" href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">
-          <span class="pi pi-x" aria-hidden="true"></span><span><strong>X Spaces</strong><small>நேரலையில் கலந்துகொள்ள</small></span>
-        </a>
-      </div>
+    <div class="wrap"><ol class="prints" id="prints" aria-label="பதிவுகள்"></ol></div>
+    <div class="wrap platforms">
+      <a class="platform" href="https://open.spotify.com/show/6FFE7qmIGPGmriHDIn0i1q" target="_blank" rel="noopener">
+        <span class="pi pi-spotify" aria-hidden="true"></span><span><strong>Spotify</strong><small>பாட்காஸ்டைப் பின்தொடருங்கள்</small></span>
+      </a>
+      <a class="platform" href="https://podcasts.apple.com/in/podcast/x-%E0%AE%B5-%E0%AE%9A%E0%AE%95%E0%AE%B0-%E0%AE%B5%E0%AE%9F-%E0%AE%9F%E0%AE%AE/id6815009704" target="_blank" rel="noopener">
+        <span class="pi pi-apple" aria-hidden="true"></span><span><strong>Apple Podcasts</strong><small>iPhone, <span class="nb">Mac-ல்</span> கேளுங்கள்</small></span>
+      </a>
+      <a class="platform" href="https://www.youtube.com/playlist?list=PLDdRGA8yCl0A" target="_blank" rel="noopener">
+        <span class="pi pi-yt" aria-hidden="true"></span><span><strong>YouTube</strong><small>பதிவுகள் பட்டியல்</small></span>
+      </a>
+      <a class="platform" href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">
+        <span class="pi pi-x" aria-hidden="true"></span><span><strong>X Spaces</strong><small>நேரலையில் கலந்துகொள்ள</small></span>
+      </a>
     </div>
   </section>
 
-  <!-- ARCHIVE -->
-  <section class="section" id="archive">
-    <div class="section-head">
-      <p class="eyebrow">காப்பகம்</p>
+  <!-- ARCHIVE: seen through a door of daylight that opens as you come closer -->
+  <div class="dawn" id="dawn">
+  <section class="archive-sec paper" id="archive" data-tone="paper">
+    <div class="wrap">
       <h2>இதுவரை வாசித்தவை.</h2>
-    </div>
-    <div class="archive-tools">
-      <label class="search">
-        <span class="sr">தேடல்</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.2 4.3-1.4 1.4-4.3-4.2A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
-        <input id="q" type="search" placeholder="கதை, எழுத்தாளர், வாசிப்பாளர்…" autocomplete="off">
-      </label>
-      <div class="seg" role="group" aria-label="வடிகட்டி">
-        <button class="on" data-f="all">அனைத்தும்</button>
-        <button data-f="ep">பதிவுடன்</button>
+      <dl class="stats" id="stats">
+        <div><dd data-stat="meetings">44</dd><dt>கூட்டங்கள்</dt></div>
+        <div><dd data-stat="readers">—</dd><dt>வாசிப்பாளர்கள்</dt></div>
+        <div><dd data-stat="authors">—</dd><dt>எழுத்தாளர்கள்</dt></div>
+        <div><dd data-stat="episodes">—</dd><dt>அத்தியாயங்கள்</dt></div>
+      </dl>
+      <div class="archive-tools">
+        <label class="search">
+          <span class="sr">தேடல்</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.2 4.3-1.4 1.4-4.3-4.2A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+          <input id="q" type="search" placeholder="கதை, எழுத்தாளர், வாசிப்பாளர்…" autocomplete="off">
+        </label>
+        <div class="seg" role="group" aria-label="வடிகட்டி">
+          <button type="button" class="on" data-f="all" aria-pressed="true">அனைத்தும்</button>
+          <button type="button" data-f="ep" aria-pressed="false">பதிவுடன்</button>
+        </div>
       </div>
+      <ol class="archive" id="archiveList"></ol>
+      <p class="muted center" id="emptyMsg" hidden>பொருந்தும் கூட்டம் இல்லை.</p>
+      <button class="btn more" id="moreBtn" type="button" hidden></button>
     </div>
-    <ol class="archive" id="archiveList"></ol>
-    <p class="muted center" id="emptyMsg" hidden>பொருந்தும் கூட்டம் இல்லை.</p>
   </section>
+  </div>
 
   <!-- VOICES -->
-  <section class="section" id="voices">
-    <div class="section-head">
+  <section class="voices-sec paper" id="voices" data-tone="paper">
+    <div class="wrap">
       <h2>வாசகர் குரல்கள்</h2>
+      <div class="voices" id="voices-list"></div>
     </div>
-    <div class="voices" id="voices-list"></div>
   </section>
 
-  <!-- JOIN -->
-  <section class="section" id="join">
-    <div class="section-head">
-      <p class="eyebrow">இணையுங்கள்</p>
+  <!-- JOIN: the circle of readers, with one seat open -->
+  <section class="join amber" id="join" data-tone="amber">
+    <div class="wrap">
       <h2>வாசிக்க வாருங்கள். கேட்கவும் வாருங்கள்.</h2>
+      <div class="circle" id="circle">
+        <svg class="names" id="names" viewBox="0 0 800 800" aria-hidden="true"></svg>
+        <span class="seat" id="seat" aria-hidden="true">நீங்கள்</span>
+        <div class="circle-in">
+          <img src="assets/logo.jpg" alt="" width="88" height="88" loading="lazy">
+          <p class="circle-n">37+ உறுப்பினர்கள்</p>
+          <a class="btn btn-primary" href="https://x.com/vasagar_vattam/status/2078888465870270969" target="_blank" rel="noopener">குழுவில் சேர <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="group-text">
+        <h3>Vaasagar Vattam குழுவில் சேருங்கள்</h3>
+        <p>வாராந்திரக் கதை அறிவிப்புகள், வாசிப்பு பரிந்துரைகள், கூட்டத்துக்குப் பிறகான உரையாடல்கள் — எல்லாம் ஒரே இடத்தில்.</p>
+        <p class="gc-note">X செயலியில் திறந்து “Go to group” அழுத்துங்கள்.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>பின்தொடருங்கள்</h3><p><span class="nb">X-ல்</span> <a href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">@vasagar_vattam</a> பக்கத்தைப் பின்தொடர்ந்தால், ஒவ்வொரு வாரக் கதையும் உங்களுக்கு முதலில் தெரியும்.</p></li>
+        <li><h3>சனிக்கிழமை வாருங்கள்</h3><p>இரவு <span class="nb">9:30-க்கு</span> Space திறக்கும். கேட்பவராக இணையலாம், கை உயர்த்திப் பேசலாம்.</p></li>
+        <li><h3>நீங்களும் வாசியுங்கள்</h3><p>பிடித்த ஒரு சிறுகதையை நீங்களே வாசிக்க விருப்பமா? <a href="#book">ஒரு சனிக்கிழமையை முன்பதிவு செய்யுங்கள்</a>.</p></li>
+      </ol>
     </div>
-    <a class="group-card reveal" href="https://x.com/vasagar_vattam/status/2078888465870270969" target="_blank" rel="noopener">
-      <span class="gc-glow" aria-hidden="true"></span>
-      <span class="gc-avatars" aria-hidden="true">
-        <img src="assets/posters/41.jpg" alt=""><img src="assets/posters/40.jpg" alt=""><img src="assets/posters/38.jpg" alt="">
-      </span>
-      <img class="gc-logo" src="assets/logo.jpg" alt="" width="88" height="88">
-      <span class="gc-text">
-        <span class="gc-kicker">X குழு உரையாடல்</span>
-        <strong>Vaasagar Vattam குழுவில் சேருங்கள்</strong>
-        <span class="gc-sub">வாராந்திரக் கதை அறிவிப்புகள், வாசிப்பு பரிந்துரைகள், கூட்டத்துக்குப் பிறகான உரையாடல்கள் — எல்லாம் ஒரே இடத்தில். <b>37+ உறுப்பினர்கள்</b></span>
-      </span>
-      <span class="btn btn-primary gc-btn">குழுவில் சேர <span aria-hidden="true">→</span></span>
-    </a>
-    <p class="gc-note">X செயலியில் திறந்து “Go to group” அழுத்துங்கள்.</p>
-    <ol class="steps">
-      <li class="card"><span class="step-n">1</span><h3>பின்தொடருங்கள்</h3><p>X-ல் <a href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">@vasagar_vattam</a> பக்கத்தைப் பின்தொடர்ந்தால், ஒவ்வொரு வாரக் கதையும் உங்களுக்கு முதலில் தெரியும்.</p></li>
-      <li class="card"><span class="step-n">2</span><h3>சனிக்கிழமை வாருங்கள்</h3><p>இரவு 9:30-க்கு Space திறக்கும். கேட்பவராக இணையலாம், கை உயர்த்திப் பேசலாம்.</p></li>
-      <li class="card"><span class="step-n">3</span><h3>நீங்களும் வாசியுங்கள்</h3><p>பிடித்த ஒரு சிறுகதையை நீங்களே வாசிக்க விருப்பமா? <a href="#book">ஒரு சனிக்கிழமையை முன்பதிவு செய்யுங்கள்</a>.</p></li>
-    </ol>
   </section>
 </main>
 
-<footer class="foot">
-  <img src="assets/logo.jpg" alt="" width="40" height="40">
-  <p><strong>வாசகர் வட்டம்</strong> · <a href="https://x.com/iiscperavai" target="_blank" rel="noopener">@iiscperavai</a> தந்த ஊக்கத்தில்</p>
-  <p class="credit">இலச்சினை (லோகோ): <a href="https://x.com/iiscperavai" target="_blank" rel="noopener">IISc தமிழ்ப் பேரவை</a></p>
-  <p class="muted"><a href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">X</a> · <a href="https://open.spotify.com/show/6FFE7qmIGPGmriHDIn0i1q" target="_blank" rel="noopener">Spotify</a> · <a href="https://podcasts.apple.com/in/podcast/x-%E0%AE%B5-%E0%AE%9A%E0%AE%95%E0%AE%B0-%E0%AE%B5%E0%AE%9F-%E0%AE%9F%E0%AE%AE/id6815009704" target="_blank" rel="noopener">Apple Podcasts</a> · <a href="https://www.youtube.com/playlist?list=PLDdRGA8yCl0A" target="_blank" rel="noopener">YouTube</a> · <a href="https://x.com/vasagar_vattam/status/2078888465870270969" target="_blank" rel="noopener">குழுவில் சேர</a></p>
+<footer class="foot amber" data-tone="amber">
+  <div class="wrap">
+    <p><strong>வாசகர் வட்டம்</strong> · <a href="https://x.com/iiscperavai" target="_blank" rel="noopener">@iiscperavai</a> தந்த ஊக்கத்தில்</p>
+    <p class="credit">இலச்சினை (லோகோ): <a href="https://x.com/iiscperavai" target="_blank" rel="noopener">IISc தமிழ்ப் பேரவை</a></p>
+    <p class="foot-links"><a href="https://x.com/vasagar_vattam" target="_blank" rel="noopener">X</a> <a href="https://open.spotify.com/show/6FFE7qmIGPGmriHDIn0i1q" target="_blank" rel="noopener">Spotify</a> <a href="https://podcasts.apple.com/in/podcast/x-%E0%AE%B5-%E0%AE%9A%E0%AE%95%E0%AE%B0-%E0%AE%B5%E0%AE%9F-%E0%AE%9F%E0%AE%AE/id6815009704" target="_blank" rel="noopener">Apple Podcasts</a> <a href="https://www.youtube.com/playlist?list=PLDdRGA8yCl0A" target="_blank" rel="noopener">YouTube</a> <a href="https://x.com/vasagar_vattam/status/2078888465870270969" target="_blank" rel="noopener">குழுவில் சேர</a></p>
+  </div>
 </footer>
 
 <!-- Detail sheet -->
@@ -311,9 +350,12 @@
   <div class="sheet-body" id="sheetBody"></div>
 </section>
 
-<script src="assets/data.js?v=21"></script>
-<script src="assets/testimonials.js?v=21"></script>
-<script src="assets/app.js?v=21"></script>
-<script src="assets/booking.js?v=25"></script>
+<script src="assets/lettering.js?v=24" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/scene.js?v=24" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/data.js?v=24"></script>
+<script src="assets/voices.js?v=24"></script>
+<script src="assets/testimonials.js?v=24"></script>
+<script src="assets/app.js?v=24"></script>
+<script src="assets/booking.js?v=26"></script>
 </body>
 </html>
