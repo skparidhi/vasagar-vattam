@@ -552,7 +552,7 @@ html:not(.js) .entry { position: relative; }
 .foot .wrap { display: grid; gap: .1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .foot-links { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
 .foot a { display: inline-block; padding: .55rem 0; } .foot-links a { min-width: 1.5rem; }
-@media (min-width: 75em) { .foot .wrap { grid-template-columns: auto auto 1fr; gap: 2.5rem; } .foot-links { justify-content: flex-end; } }
+@media (min-width: 75em) { .foot .wrap { grid-template-columns: auto auto 1fr; gap: .1rem 2.5rem; } .foot .made { grid-column: 1 / -1; } .foot-links { justify-content: flex-end; } }
 
 /* ---------- Detail sheet ---------- */
 .scrim { position: fixed; inset: 0; z-index: 60; background: rgba(4, 10, 8, .72); opacity: 0; }
