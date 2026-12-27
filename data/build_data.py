@@ -60,6 +60,7 @@ put(40, story='அழியாச்சுடர்', author='மௌனி', sto
 put(41, storyLink='https://www.projectmadurai.org/pm_etexts/utf8/pmuni0565.html')
 put(43, storyLink='https://www.valaitamil.com/ku-alagirisamy-raja-vanthirukirar_1677.html')
 put(44, storyLink='https://ta.wikisource.org/wiki/%E0%AE%95%E0%AE%A3%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%B4%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AE%A9%E0%AE%B5%E0%AF%81')
+put(45, storyLink='https://www.sirukathaigal.com/%E0%AE%A8%E0%AF%81%E0%AE%95%E0%AE%AE%E0%AF%8D/')
 
 POSTERS = os.path.join(HERE, '..', 'assets', 'posters')
 for n in ev:

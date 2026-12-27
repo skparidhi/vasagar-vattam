@@ -480,5 +480,19 @@ window.VV_EVENTS = [
   "storyLink": "https://ta.wikisource.org/wiki/%E0%AE%95%E0%AE%A3%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%B4%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AE%A9%E0%AE%B5%E0%AF%81",
   "poster": "assets/posters/44.jpg",
   "posterLg": "assets/posters/lg/44.webp"
+ },
+ {
+  "n": 45,
+  "date": "2026-12-26",
+  "reader": "@skparidhi",
+  "post": "https://x.com/vasagar_vattam/status/2136528684135981436",
+  "type": "சிறுகதை வாசிப்பு",
+  "story": "நுகம்",
+  "author": "அ.எக்பர்ட் சச்சிதானந்தம்",
+  "episode": "3LkK7vaOxipWULS6Sm2y57",
+  "length": "1:28:40",
+  "storyLink": "https://www.sirukathaigal.com/%E0%AE%A8%E0%AF%81%E0%AE%95%E0%AE%AE%E0%AF%8D/",
+  "poster": "assets/posters/45.jpg",
+  "posterLg": "assets/posters/lg/45.webp"
  }
 ];
